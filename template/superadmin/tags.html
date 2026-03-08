@@ -1,0 +1,268 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tags</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://kit.fontawesome.com/088d3f36f9.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{% static 'superadmin/css/style.css' %}">
+</head>
+
+<body class="grey-light">
+  <!-- ===============main-temp================= -->
+  <section class="main-tem">
+    {% include 'superadmin/sidebar.html' %}
+    <!-- -----------------------
+                   main-content
+            ------------------------ -->
+    <div class="right-content p-0 d-flex flex-column">
+      <div>
+        <div class="d-flex py-2 px-2 flex-wrap align-items-center justify-content-between table_header_color">
+          <div class="d-flex align-items-center my-2 px-4">
+            <i class="fas fa-bars togg-btn text-dark position-relative me-2 mt-1"></i>
+            <!-- <a href="#" class="text-decoration-none text-secondary"><i class="bi bi-chevron-left text-secondary fs-5 border border-white p-2 rounded-3 me-2"></i></a> -->
+            <h1 class="fs-3 mb-0 px-0 me-2 poor-richard">
+              Tags
+            </h1>
+          </div>
+        </div>
+        <div class="text-end m-3">
+          <button class="orng-bg text-light px-4"
+            style="border-style: none; border-radius: 7px; padding: 10px 0 10px 0;" data-bs-toggle="modal"
+            data-bs-target="#myModalTag">Add Tags</button>
+        </div>
+
+        <!-- ------------ Table section -------  -->
+        <div class="row pt-3 mx-3">
+          <div class="table-responsive table-borderless mt-4">
+            <table class="table">
+              <thead class="table_header_color text-light">
+                <tr class="">
+                  <th class=" fw-normal white_space  p-3">Sr.</th>
+                  <th class=" fw-normal white_space text-center p-3">Tag</th>
+                  <th class=" fw-normal white_space text-center p-3">Action</th>
+                </tr>
+              </thead>
+              <tbody class="" id="Tags-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-lg-12 pb-3">
+            <nav aria-label="Page navigation example">
+              <ul class="pagination job-pagination mb-0 justify-content-center">
+                <li class="page-item" id="previous-page">
+                  <a class="page-link" href="javascript:void(0)" tabindex="-1">
+                    <i class="mdi mdi-chevron-double-left fs-15"></i>
+                  </a>
+                </li>
+                <li class="page-item active" id="current-page"><a class="page-link" id="page-number"
+                    href="javascript:void(0)">1</a></li>
+                <li class="page-item" id="next-page">
+                  <a class="page-link" href="javascript:void(0)">
+                    <i class="mdi mdi-chevron-double-right fs-15"></i>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div><!--end col-->
+        </div><!-- end row -->
+      </div>
+      <div class="bg-white pt-1 w-100 justify-content-center d-flex mt-auto">
+        <p class="mb-0 FS_10px text-center">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+      </div>
+    </div>
+    <!-- reject popup start-->
+    <!-- The Modal -->
+    <div class="modal" id="myModalTag">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+          <!-- Modal Header -->
+          <div class="modal-header modal_header_color">
+            <h5 class="modal-title"><i class="bi bi-bell-fill"></i> Tag</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <!-- Modal body -->
+          <form onsubmit="AddTag()">
+            <div class="modal-body px-5">
+              <p class="text-center">Add New Tag</p>
+              <input type="text" class="form-control my-4 shadow_1" name="name" id="tag">
+            </div>
+            <!-- Modal footer -->
+            <div class="px-5 pb-4 d-flex justify-content-sm-between align-items-center flex-sm-row flex-column">
+              <div>
+                <button type="submit" class="py-2 btn_mix_color rounded-pill px-5 text-white">Add Tag</button>
+              </div>
+              <div class="mt-sm-0 mt-3">
+                <button type="button" class="py-2 btn_mix_border rounded-pill px-5"
+                  data-bs-dismiss="modal">Cancel</button>
+              </div>
+            </div>
+          </form>
+          <script>
+            let url = "/api/Tags/",previous,next
+            let PageNumber = document.getElementById('page-number')
+            let previousPage = document.getElementById("previous-page");
+            let nextPage = document.getElementById("next-page");
+            let body = document.getElementById("Tags-body");
+            function BuildTag(tag) {
+              return `
+              <tr class="border-cus">
+                <td class="white_space p-3 align-middle">${tag.id}</td>
+                <td class="white_space text-center p-3 align-middle">${tag.name}</td>
+                <td class="white_space text-center p-3 align-middle">
+                  <button class="btn btn-primary"data-bs-toggle="modal" data-bs-target="#myModalTag2"  onclick="GetTagValue('${tag.id}','${tag.name}')">Update Tag</button>
+                </td>
+              </tr>`
+            }
+            function ListTags() {
+                body.innerHTML = `
+                <tr class="text-center">
+                  <td colspan="3"><span class="loader"></span></td>
+                </tr>`;
+              fetch(url).then(response => {
+                response.json().then((data) => {
+                  if (response.status == 200) {
+                    PageNumber.innerHTML = data.page
+                    data.previous ? previousPage.classList.remove("LiDisable") : previousPage.classList.add("LiDisable")
+                    data.next ? nextPage.classList.remove("LiDisable") : nextPage.classList.add("LiDisable")
+                    previous = data.previous
+                    next = data.next
+                    body.replaceChildren()
+                    for (let tag of data.results) {
+                      body.insertAdjacentHTML("beforeend", BuildTag(tag))
+                    }
+                  }
+                  else {
+                    console.log("Bad Request");
+                  }
+                });
+              });
+
+            }
+            ListTags()
+            document.getElementById("previous-page").addEventListener("click", () => {
+              if (previous) {
+                url = previous
+                ListTags()
+              }
+            })
+            document.getElementById("current-page").addEventListener("click", () => {
+              ListTags()
+            })
+            document.getElementById("next-page").addEventListener("click", () => {
+              if (next) {
+                url = next
+                ListTags()
+              }
+            })
+            function AddTag() {
+              event.preventDefault()
+              let csrftoken = '{{csrf_token}}'
+              let formdata = new FormData()
+              formdata.append("name", tag.value)
+              fetch(``, {
+                method: 'POST',
+                headers: {
+                  "X-CSRFToken": csrftoken
+                },
+                body: formdata
+              }).then(response => {
+                response.json().then(tag => {
+                  if (response.status == 201) {
+                    document.getElementById("tag").value = ''
+                    body.insertAdjacentHTML("beforeend", BuildTag(tag))
+                    $('#myModalTag').modal('hide')
+                  }
+                  else {
+                    alert("Tag already exists")
+                  }
+                })
+              }).catch((error) => {
+                console.error('Error:', error);
+              })
+            }
+          </script>
+        </div>
+      </div>
+    </div>
+    <!-- reject popup end-->
+  </section>
+  <div class="modal" id="myModalTag2">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal Header -->
+        <div class="modal-header modal_header_color">
+          <h5 class="modal-title"><i class="bi bi-bell-fill"></i> Tag</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <!-- Modal body -->
+        <form onsubmit="UpdateTag()" id="updatetagform">
+          <div class="modal-body px-5">
+            <p class="text-center">Update Tag</p>
+            <input type="text" class="form-control my-4 shadow_1" name="name" id="tagupdate">
+            <input type="text" class="form-control my-4 shadow_1 d-none" name="id" id="tagupdateid" readonly>
+          </div>
+          <!-- Modal footer -->
+          <div class="px-5 pb-4 d-flex justify-content-sm-between align-items-center flex-sm-row flex-column">
+            <div>
+              <button type="submit" class="py-2 btn_mix_color rounded-pill px-5 text-white">Update Tag</button>
+            </div>
+            <div class="mt-sm-0 mt-3">
+              <button type="button" class="py-2 btn_mix_border rounded-pill px-5"
+                data-bs-dismiss="modal">Cancel</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+<script>
+  function UpdateTag() {
+    event.preventDefault()
+              let csrftoken = '{{csrf_token}}'
+              let formdata2 = new FormData()
+              formdata2.append("name",  document.getElementById("tagupdate").value)
+              formdata2.append("id",  document.getElementById("tagupdateid").value)
+              fetch(``, {
+                method: 'POST',
+                headers: {
+                  "X-CSRFToken": csrftoken
+                },
+                body: formdata2
+              })
+              .then(response => {
+                if (response.status === 201) {
+                    document.getElementById("updatetagform").reset();
+                    ListTags();
+                    $('#myModalTag2').modal('hide');
+                  } else {
+                    alert("Tag already exists");
+                  }
+                })
+                .catch(error => {
+                  console.error(error);
+                });
+              };
+  function GetTagValue(id,name) {
+    document.getElementById("tagupdate").value = name
+    document.getElementById("tagupdateid").value = id
+  }
+</script>
+  <!-- Option 1: Bootstrap Bundle with Popper -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script> -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="{% static 'superadmin/js/main.js' %}"></script>
+</body>
+
+</html>

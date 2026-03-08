@@ -1,0 +1,148 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organization</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://kit.fontawesome.com/088d3f36f9.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{% static 'superadmin/css/style.css' %}">
+</head>
+
+<body class="grey-light">
+  <!-- ===============main-temp================= -->
+  <section class="main-tem">
+    {% include 'superadmin/sidebar.html' %}
+    <!-- -----------------------
+               main-content
+        ------------------------ -->
+    <div class="right-content p-0 d-flex flex-column">
+      <div>
+        <div class="d-flex py-3 px-2 flex-wrap align-items-center justify-content-between">
+          <div class="d-flex align-items-center mb-3">
+            <i class="fas fa-bars togg-btn text-dark position-relative me-2 mt-1"></i>
+            <h1 class="fs-3 mb-0 px-0 me-2 poor-richard">
+              All Organizations
+            </h1>
+          </div>
+          <div class="">
+            <a href="{% url 'superadmin:organizations' method='create' %}"
+              class="text-decoration-none text-light px-3 bg-hover rounded-3" style="padding: 12px 0 12px 0;">Create New
+              Organization</a>
+          </div>
+        </div>
+        <div class="container-fluid">
+          <div class="row">
+            <div class="table-responsive table-borderless mt-4 border-0">
+              <table class="table">
+                <thead class="table_header_color text-light">
+                  <tr class="">
+                    <th class=" fw-normal py-3 px-3 white_space">ID</th>
+                    <th class=" fw-normal py-3 px-3 white_space">Preferred</th>
+                    <th class=" fw-normal py-3 px-3 white_space">Organization Name</th>
+                    <th class=" fw-normal py-3 px-3 white_space">Website</th>
+                    <th class=" fw-normal py-3 px-3 white_space">Email</th>
+                    <th class=" fw-normal py-3 px-3 white_space">Organization Details</th>
+                  </tr>
+                </thead>
+                <tbody class="" id="Organizations-body">
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-lg-12 pb-3">
+              <nav aria-label="Page navigation example">
+                <ul class="pagination job-pagination mb-0 justify-content-center">
+                  <li class="page-item" id="previous-button">
+                    <a class="page-link" href="javascript:void(0)" tabindex="-1">
+                      <i class="mdi mdi-chevron-double-left fs-15"></i>
+                    </a>
+                  </li>
+                  <li class="page-item active" id="current-page"><a class="page-link" id="page-number"
+                      href="javascript:void(0)">1</a></li>
+                  <li class="page-item" id="next-button">
+                    <a class="page-link" href="javascript:void(0)">
+                      <i class="mdi mdi-chevron-double-right fs-15"></i>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div><!--end col-->
+          </div>
+          <script>
+            document.getElementById("previous-button").addEventListener("click", async () => {
+              url = previous
+              ListOrganizations()
+            })
+            document.getElementById("next-button").addEventListener("click", async () => {
+              url = next
+              ListOrganizations()
+            })
+          </script>
+
+        </div>
+      </div>
+      <div class="bg-white pt-1 w-100 justify-content-center d-flex mt-auto">
+        <p class="mb-0  text-center FS_10px">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="{% static 'superadmin/js/main.js' %}"></script>
+  <script>
+    let url = "/api/Organizations/"
+    let next, previous
+    function ListOrganizations() {
+      fetch(url).then(response => {
+        let body = document.getElementById("Organizations-body");
+        body.innerHTML = `<tr class="text-center">
+        <td colspan="6"><span class="loader"></span></td>
+      </tr>`;
+        response.json().then((data) => {
+          body.innerHTML = ""
+          if (response.status == 200) {
+            document.getElementById("page-number").innerHTML = data.page
+            data.previous ? document.getElementById("previous-button").classList.remove("LiDisable") : document.getElementById("previous-button").classList.add("LiDisable")
+            data.next ? document.getElementById("next-button").classList.remove("LiDisable") : document.getElementById("next-button").classList.add("LiDisable")
+            next = data.next
+            previous = data.previous
+            for (let org of data.results) {
+
+              body.insertAdjacentHTML("beforeend", `
+              <tr class="border-cus">
+                <td class="px-3 white_space align-middle">${org.id}</td>
+                <td class="px-3 white_space align-middle"><img src="${org.preferred}"
+                    alt="sticker" class="img-fluid"></td>
+                <td class="px-3 white_space align-middle">${org.name}</td>
+                <td class="px-3 white_space align-middle">${org.website}</td>
+                <td class="px-3 white_space font-w align-middle">${org.email}</td>
+                <td class="px-3 white_space text-center align-middle">
+                  <a href="/superadmin/organizations/details/?id=${org.id}"
+                    class="orng-bg px-3 text-decoration-none px-4 py-2 rounded-3 text-light d-inline-block text-center">Details</a>
+                </td>
+              </tr>
+              `)
+            }
+          }
+          else {
+            console.log("Bad Request");
+          }
+        });
+      });
+    }
+    ListOrganizations()
+  </script>
+</body>
+
+</html>

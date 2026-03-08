@@ -1,0 +1,198 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approve user linkage</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://kit.fontawesome.com/088d3f36f9.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'superadmin/css/style.css' %}">
+</head>
+
+<body class="grey-light">
+    <!-- ===============main-temp================= -->
+        <section class="main-tem">
+          {% include 'superadmin/sidebar.html' %}
+            <!-- -----------------------
+                   main-content
+            ------------------------ -->
+            <div class="right-content p-0 main d-flex flex-column">
+                <div>
+                  <div class="d-flex pt-3 px-2 flex-wrap align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="fas fa-bars togg-btn  text-dark position-relative me-2 mt-1"></i>
+                        <h1 class="mb-0 px-0 me-2 poor-richard fs_20px">
+                            User Requests to Link to an Organization
+                        </h1>
+                    </div>
+                </div>
+                    <div class="container-fluid">
+                      <div class="row mt-4">
+                        <div class="table-borderless mt-4">
+                            <table class="table">
+                              <thead class="table_header_color text-light">
+                                <tr class="">
+                                  <th class=" fw-normal py-3 px-3 white_space text-center">Sr.</th>
+                                  <th class=" fw-normal py-3 px-3 white_space text-center">Full Name</th>
+                                  <!-- <th class=" fw-normal py-3 px-3 white_space text-center">Data Requested</th> -->
+                                  <th class=" fw-normal py-3 px-3 white_space text-center">User Email</th>
+                                  <th class=" fw-normal py-3 px-3 white_space text-center">Zip Code</th>
+                                  <th class=" fw-normal py-3 px-3 white_space text-center">Organization Name</th>
+                                  <th class=" fw-normal py-3 px-3 white_space text-center">Organization Email</th>
+                                  <th class=" fw-normal py-3 px-3 white_space text-center w-75">Action</th>
+                                </tr>
+                              </thead>
+                              <tbody class="" id="all"></tbody>
+                            </table>
+                          </div>
+                          
+                        </div>
+                        <div class="row">
+                          <div class="col-lg-12 pb-3">
+                            <nav aria-label="Page navigation example">
+                              <ul class="pagination job-pagination mb-0 justify-content-center">
+                                <li class="page-item" id="previous-button">
+                                  <a class="page-link" href="javascript:void(0)" tabindex="-1">
+                                    <i class="mdi mdi-chevron-double-left fs-15"></i>
+                                  </a>
+                                </li>
+                                <li class="page-item active" id="current-page"><a class="page-link" id="page-number"
+                                    href="javascript:void(0)">1</a></li>
+                                <li class="page-item" id="next-button">
+                                  <a class="page-link" href="javascript:void(0)">
+                                    <i class="mdi mdi-chevron-double-right fs-15"></i>
+                                  </a>
+                                </li>
+                              </ul>
+                            </nav>
+                          </div><!--end col-->
+                        </div>
+
+
+                    </div>
+                    
+                </div>
+                <div class="bg-white pt-1 mt-auto w-100 justify-content-center d-flex mt-auto">
+                  <p class="mb-0 fs_14 text-center FS_10px">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+              </div>
+             </div>
+             <!-- reject popup start-->
+             <!-- The Modal -->
+             <div class="modal" id="myModalno">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                  <!-- Modal Header -->
+                  <div class="modal-header modal_header_color">
+                    <h5 class="modal-title"><i class="bi bi-bell-fill"></i> Link an Orgnaization</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                  </div>
+
+                  <!-- Modal body -->
+                  <div class="modal-body px-5">
+                    <p class="text-center">User Request to Link to an Organization </p>
+                    <textarea class="form-control my-4 shadow_1" id="exampleFormControlTextarea1" rows="5"></textarea>
+                  </div>
+
+                  <!-- Modal footer -->
+                  <div class="px-5 pb-4 d-flex justify-content-between">
+                    <button type="button" class="py-2 btn_mix_color rounded-pill px-sm-4 px-3 text-white fs_15px">Yes Continue</button>
+                    <button type="button" class="py-2 btn_mix_border rounded-pill px-sm-5 px-4 fs_15px" data-bs-dismiss="modal">Cancel</button>
+                  </div>
+
+                </div>
+              </div>
+              
+            </div>
+            <script>
+              document.getElementById("previous-button").addEventListener("click", async () => {
+                  url = previous
+                  UsersList()
+              })
+              document.getElementById("next-button").addEventListener("click", async () => {
+                  url = next
+                  UsersList()
+              })
+          </script>
+             <!-- reject popup end-->
+        </section>
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="{% static 'superadmin/js/main.js' %}"></script>
+    <script>
+      let url = "/api/Users/?status=SUB"
+      let next ,previous
+      function UsersList() {
+        fetch(url).then(response => {
+          let Datadiv = document.getElementById("all");
+          Datadiv.innerHTML =`<tr class="text-center">
+        <td colspan="7"><span class="loader"></span></td>
+      </tr>`;
+          response.json().then((data) => {
+            if (response.status == 200) {
+              document.getElementById("page-number").innerHTML = data.page
+              data.previous ? document.getElementById("previous-button").classList.remove("LiDisable") : document.getElementById("previous-button").classList.add("LiDisable")
+              data.next ? document.getElementById("next-button").classList.remove("LiDisable") : document.getElementById("next-button").classList.add("LiDisable")
+              next =data.next
+              previous = data.previous
+              Datadiv.replaceChildren()
+              for (let user of data.results) {
+                Datadiv.insertAdjacentHTML("beforeend",`
+                <tr class="border-cus">
+                  <td class="white_space text-center">${user.id}</td>
+                  <td class="white_space text-center">${user.fullname}</td>
+                  <td class="white_space text-center">${user.email}</td>
+                  <td class="white_space text-center font-w">${user.zipcode}</td>
+                  <td class="white_space text-center font-w">${user.organization.name}</td>
+                  <td class="white_space text-center font-w">${user.organization.email}</td>
+                  <td class="white_space text-center">
+                    <div class="dropdown">
+                      <button type="button" class="btn dropdown-toggle shadow-none s_width border border-danger text-danger" data-bs-toggle="dropdown">
+                        Action
+                      </button>
+                      <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" onclick="UserAction(${user.id},'APP')">Approve</a></li>
+                        <li data-bs-toggle="modal" data-bs-target="#myModal"><a class="dropdown-item" onclick="UserAction(${user.id},'REJ')">Reject</a></li>
+                      </ul>
+                    </div>
+                  </td>
+                </tr>
+                `)
+              }
+            }
+            else {
+              console.log("Bad Request");
+            }
+          });
+        });
+      }
+      UsersList()
+      function UserAction(id,status) {
+        let form = new FormData()
+        form.append("id",id)
+        form.append("status",status)
+        let csrftoken = '{{csrf_token}}'
+        fetch(``, {
+          method: 'POST',
+          headers: {
+            "X-CSRFToken": csrftoken
+          },
+          body: form
+        }).then(response => {
+          if (response.status == 200) {
+            UsersList()
+          }
+        }).catch((error) => {
+          console.error('Error:', error);
+        })
+      }
+    </script>
+</body>
+
+</html>

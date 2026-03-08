@@ -1,0 +1,594 @@
+{% load static %}
+{% include 'Provider/base.html' %}
+        <!-- -----------------------
+                   main-content
+            ------------------------ -->
+        <div class="right-content p-0 main ">
+            <div class="nav_border py-3  ps-md-0 ps-4 d-flex gap-3">
+                <a href="manage_sessions.html" type="button" class="d-md-block d-none btn ms-3 my-auto" style="border: 1px solid white;"><i class="bi bi-chevron-left"></i></a>
+                <i class="fas fa-bars togg-btn text-dark position-relative me-2 my-auto"></i>
+                <div class="d-flex justify-content-center" style="width: 82%;">
+                    <div class="bg-secondary rounded-3 header_box"><i class="bi bi-bank2 text-white"></i></div>
+                    <h5 class="my-auto ms-2 header_Color fs_15px">Create New Camp/Care</h5>
+                </div>
+            </div>
+            <a href="manage_sessions.html" type="button" class="d-md-none d-block btn ms-4 mt-3 back_button_style"><i class="bi bi-chevron-left"></i></a>
+            <div class="container-fluid">
+                <div class="mt-4 t-nav">
+                    <ul class="nav nav-pills mb-3 py-3 px-3 rounded-4 flex-nowrap" id="pills-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                          <button class="nav-link active text-white" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Key Information</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                          <button class="nav-link text-white" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Overview & Location</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                          <button class="nav-link text-white" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">Details</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-white" id="pills-image-tab" data-bs-toggle="pill" data-bs-target="#pills-image" type="button" role="tab" aria-controls="pills-image" aria-selected="false">Images</button>
+                          </li>
+                      </ul>
+                      <div class="tab-content" id="pills-tabContent">
+                        <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col">
+                                        <div>
+                                            <p class="text-dark mt-3">Availability</p>
+                                            <div>
+                                                <input type="radio" class="me-2" id="html" name="fav_language"
+                                                    value="HTML"><label for="html" class="me-5">Yes</label>
+                                                <input type="radio" class="me-2" id="html" name="fav_language"
+                                                    value="HTML"><label for="html">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <form>
+                                    <div class="row drop-t">
+                                        <div class="col-lg-5 col-sm-6 mb-4">
+                                            <label for="" class="form-label">Camp Title:</label>
+                                            <input type="text" class="form-control select_style py-2" placeholder="Name"
+                                                name="email">
+                                        </div>
+                                       <div class="col-lg-5 col-sm-6 ">
+                                        <label for="" class="form-label">Seasons</label>
+                                        <div class="dropdown">
+                                            <button
+                                                class="w-100 rounded-3 py-2 ps-2 dropdown-toggle text-start text-dark select_style"
+                                                type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown"
+                                                aria-expanded="false">
+                                                Choose Season
+                                            </button>
+                                            <ul class="dropdown-menu w-100" aria-labelledby="dropdownMenuButton1">
+                                                <li>
+                                                    <a class="dropdown-item" href="#"><input type="checkbox"
+                                                            id="d_remember"
+                                                            class="form-check-input shadow-none me-2">
+                                                        <label for="c_remember">Summer 2023</label>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#"><input type="checkbox"
+                                                            id="d_remember"
+                                                            class="form-check-input shadow-none me-2">
+                                                        <label for="s_remember">Summer 2024</label>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                       </div>
+                                    </div>
+                                    <div class="row drop-t">
+                                        <div class="col-lg-5 col-sm-6 ">
+                                            <label for="" class="form-label">Format</label>
+                                            <div class="dropdown">
+                                                <button
+                                                    class="w-100 rounded-3 py-2 ps-2 dropdown-toggle text-start text-dark select_style"
+                                                    type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown"
+                                                    aria-expanded="false">
+                                                    Choose Format
+                                                </button>
+                                                <ul class="dropdown-menu w-100" aria-labelledby="dropdownMenuButton1">
+                                                    <li><a class="dropdown-item" href="#"><input type="checkbox"
+                                                                id="h_remember"
+                                                                class="form-check-input shadow-none me-2">
+                                                            <label for="h_remember">Half day</label></a></li>
+                                                    <li>
+                                                        <a class="dropdown-item" href="#"><input type="checkbox"id="f_remember"class="form-check-input shadow-none me-2">
+                                                            <label for="f_remember">Full day</label>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item" href="#"><input type="checkbox"id="f_remember"class="form-check-input shadow-none me-2">
+                                                            <label for="f_remember">Evening</label>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item" href="#"><input type="checkbox"id="f_remember"class="form-check-input shadow-none me-2">
+                                                            <label for="f_remember">Residential</label>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item" href="#"><input type="checkbox"id="f_remember"class="form-check-input shadow-none me-2">
+                                                            <label for="f_remember">Ongoing</label>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                           </div>
+                                       <div class="col-lg-5 col-sm-6 ">
+                                        <label for=""  class="form-label">Year</label>
+                                        <div class="dropdown">
+                                            <button
+                                                class="w-100 rounded-3 py-2 ps-2 dropdown-toggle text-start text-dark select_style"
+                                                type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown"
+                                                aria-expanded="false">
+                                                Choose Year
+                                            </button>
+                                            <ul class="dropdown-menu w-100" aria-labelledby="dropdownMenuButton1">
+                                                <li><a class="dropdown-item" href="#"><input type="checkbox"
+                                                            id="d_remember" checked
+                                                            class="form-check-input shadow-none me-2">
+                                                        <label for="c_remember">Summer 2023</label></a></li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#"><input type="checkbox" id="d_remember" checked class="form-check-input shadow-none me-2">
+                                                        <label for="s_remember">Summer 2024</label>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#"><input type="checkbox" id="d_remember" checked class="form-check-input shadow-none me-2">
+                                                        <label for="s_remember">Winter 2023</label>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#"><input type="checkbox" id="d_remember" checked class="form-check-input shadow-none me-2">
+                                                        <label for="s_remember">Ongoing</label>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                       </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-5 col-sm-6 mb-4">
+                                           <div class="row mt-3">
+                                            <label for="" class="form-label">Age</label>
+                                                <div class="col-6">
+                                                    <input type="number" placeholder="Age min" class="form-control select_style py-2">
+                                                </div>
+                                                <div class="col-6">
+                                                    <input type="number" placeholder="Age max" class="form-control select_style py-2">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-5 col-sm-6 mt-3 drop-t">
+                                            <label for=""  class="form-label">Ativity type</label>
+                                            <div class="dropdown">
+                                                <button
+                                                    class="w-100 rounded-3 py-2 ps-2 dropdown-toggle text-start text-dark select_style"
+                                                    type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown"
+                                                    aria-expanded="false">
+                                                    Choose
+                                                </button>
+                                                <ul class="dropdown-menu w-100" aria-labelledby="dropdownMenuButton1">
+                                                    <li><a class="dropdown-item" href="#"><input type="checkbox"
+                                                                id="w_remember" checked
+                                                                class="form-check-input shadow-none me-2">
+                                                            <label for="w_remember">Weekly Day Camp</label></a></li>
+                                                    <li>
+                                                        <a class="dropdown-item" href="#"><input type="checkbox" id="s_day" class="form-check-input shadow-none me-2">
+                                                            <label for="s_day">Single Day Camp</label>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item" href="#"><input type="checkbox" id="s_day" class="form-check-input shadow-none me-2">
+                                                            <label for="s_day">Residential Camp</label>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item" href="#"><input type="checkbox" id="s_day" class="form-check-input shadow-none me-2">
+                                                            <label for="s_day">After Care</label>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item" href="#"><input type="checkbox" id="s_day" class="form-check-input shadow-none me-2">
+                                                            <label for="s_day">Single Day Camp</label>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                           </div>
+                                    </div>
+                                    <div class="row drop-t">
+                                        <div class="col-lg-5 col-sm-6 ">
+                                            <label for="" class="form-label">Area of interest</label>
+                                            <div class="dropdown">
+                                                <button
+                                                    class="w-100 rounded-3 py-2 ps-2 dropdown-toggle text-start text-dark select_style"
+                                                    type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown"
+                                                    aria-expanded="false">
+                                                    Area of interest
+                                                </button>
+                                                <ul class="dropdown-menu w-100" aria-labelledby="dropdownMenuButton1">
+                                                    <li><a class="dropdown-item" href="#"><input type="checkbox"
+                                                                id="sport"
+                                                                class="form-check-input shadow-none me-2">
+                                                            <label for="sport">Sports</label></a></li>
+                                                    <li>
+                                                        <a class="dropdown-item" href="#"><input type="checkbox" id="dance" class="form-check-input shadow-none me-2">
+                                                            <label for="dance">Dance</label>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item" href="#"><input type="checkbox" id="dance" class="form-check-input shadow-none me-2">
+                                                            <label for="dance">Music</label>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item" href="#"><input type="checkbox" id="dance" class="form-check-input shadow-none me-2">
+                                                            <label for="dance">Art</label>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item" href="#"><input type="checkbox" id="dance" class="form-check-input shadow-none me-2">
+                                                            <label for="dance">STEM</label>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                           </div>
+                                       <div class="col-lg-5 col-sm-6 ">
+                                        <label for=""  class="form-label">Tags</label>
+                                        <div class="dropdown">
+                                            <button
+                                                class="w-100 rounded-3 py-2 ps-2 dropdown-toggle text-start text-dark select_style"
+                                                type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown"
+                                                aria-expanded="false">
+                                                Tags
+                                            </button>
+                                            <ul class="dropdown-menu w-100" aria-labelledby="dropdownMenuButton1">
+                                                <li><a class="dropdown-item" href="#"><input type="checkbox"
+                                                            id="c_soccer"
+                                                            class="form-check-input shadow-none me-2">
+                                                        <label for="c_soccer">Soccer</label></a></li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#"><input type="checkbox" id="a_ball" class="form-check-input shadow-none me-2">
+                                                        <label for="s_ball">Baseball</label>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#"><input type="checkbox" id="a_ball" class="form-check-input shadow-none me-2">
+                                                        <label for="s_ball">Volleyball</label>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#"><input type="checkbox" id="a_ball" class="form-check-input shadow-none me-2">
+                                                        <label for="s_ball">Football</label>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#"><input type="checkbox" id="a_ball" class="form-check-input shadow-none me-2">
+                                                        <label for="s_ball">Lacrosse</label>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                       </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-5 col-sm-6 mb-4">
+                                            <div class="row mt-3">
+                                                <div class="col-6">
+                                                     <label for="" class="form-label">Start Date</label>
+                                                     <input type="date"class="form-control select_style py-2">
+                                                 </div>
+                                                 <div class="col-6">
+                                                     <label for="" class="form-label">End Date</label>
+                                                     <input type="date" class="form-control select_style py-2">
+                                                 </div>
+                                             </div>
+                                         </div>
+                                         <div class="col-lg-5 col-sm-6 mt-sm-3">
+                                            <div>
+                                                <label for="" class="form-label">Cost</label>
+                                                <input type="text"class="form-control select_style py-2" placeholder="Cost">
+                                            </div>
+                                         </div>
+                                    </div>
+                                    <button type="submit" class="btn_details px-5 py-2 mt-3">Next</button>
+                                </form>
+                            </div>
+                            <div class="bg-white pt-1 w-100 justify-content-center d-flex mt-3" style="position: relative; bottom: 0;">
+                                <p class="mb-0 fs_14 fs_10px">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+                            <div class="container-fluid">
+                                <div class="row  mt-5">
+                                    <label for="" class="ps-4 form-label">Location </label>
+                                    <div class=" col-md-6 col-lg-5 mb-sm-0 mb-3 my-auto">
+                                        <div class="d-flex align-items-center rounded-3 bg-white position-relative">
+                                            <i class="bi bi-geo-alt-fill des-cl my-auto ps-3 my-auto position-absolute"></i>
+                                            <input type="search" class="form-control border-0 shadow-none location_input ps-5" placeholder="Location here">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row my-4">
+                                    <div class="col-lg-8 " id="editor-parent">
+                                        <div>
+                                            <label for=""  class="form-label"> Description</label>
+                                            <div id="editor">
+                                            </div>
+                                            <textarea class="d-none" required name="description" id="description"
+                                                rows="20"></textarea>
+                                            <!-- Include the Quill library -->
+                                            <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+
+                                            <!-- Initialize Quill editor -->
+                                            <script>
+                                                var quill = new Quill('#editor', {
+                                                    theme: 'snow'
+                                                });
+                                                $("body").on('DOMSubtreeModified', "#editor-parent", function () {
+                                                    var items = document.getElementById('description').value = quill.root.innerHTML
+
+                                                })
+                                            </script>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn_details px-5 py-2 mt-4">Next</button>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab">
+                            <div class="right_sidebar_scroll"
+                                style="overflow-y: scroll; height: 70vh;">
+                                <div class="container-fluid">
+                                    <div class="row my-4">
+                                        <div class="col-lg-8 " id="editor-parent1">
+                                            <div>
+                                                <label for=""> Cancellation Policy:</label>
+                                                <div id="editor1">
+                                                </div>
+                                                <textarea class="d-none" required name="description1" id="description1"
+                                                    rows="20"></textarea>
+                                                <!-- Include the Quill library -->
+
+                                                <!-- Initialize Quill editor -->
+                                                <script>
+                                                    var quill = new Quill('#editor1', {
+                                                        theme: 'snow'
+                                                    });
+                                                    $("body").on('DOMSubtreeModified', "#editor-parent1", function () {
+                                                        var items = document.getElementById('description1').value = quill.root.innerHTML
+
+                                                    })
+                                                </script>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row my-4">
+                                        <div class="col-lg-8 " id="editor-parent2">
+                                            <div>
+                                                <label for=""> Prerequisites:</label>
+                                                <div id="editor2">
+                                                </div>
+                                                <textarea class="d-none" required name="description2" id="description2"
+                                                    rows="20"></textarea>
+                                                <!-- Include the Quill library -->
+
+                                                <!-- Initialize Quill editor -->
+                                                <script>
+                                                    var quill = new Quill('#editor2', {
+                                                        theme: 'snow'
+                                                    });
+                                                    $("body").on('DOMSubtreeModified', "#editor-parent2", function () {
+                                                        var items = document.getElementById('description2').value = quill.root.innerHTML
+
+                                                    })
+                                                </script>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row my-4">
+                                        <div class="col-lg-8 " id="editor-parent3">
+                                            <div>
+                                                <label for=""> What to Bring</label>
+                                                <div id="editor3">
+                                                </div>
+                                                <textarea class="d-none" required name="description3" id="description3"
+                                                    rows="20"></textarea>
+                                                <!-- Include the Quill library -->
+
+                                                <!-- Initialize Quill editor -->
+                                                <script>
+                                                    var quill = new Quill('#editor3', {
+                                                        theme: 'snow'
+                                                    });
+                                                    $("body").on('DOMSubtreeModified', "#editor-parent3", function () {
+                                                        var items = document.getElementById('description3').value = quill.root.innerHTML
+
+                                                    })
+                                                </script>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row my-4">
+                                        <div class=" col-lg-8 " id="editor-parent4">
+                                            <div>
+                                                <label for=""> Itinerary </label>
+                                                <div id="editor4">
+                                                </div>
+                                                <textarea class="d-none" required name="description4" id="description4"
+                                                    rows="20"></textarea>
+                                                <!-- Include the Quill library -->
+
+                                                <!-- Initialize Quill editor -->
+                                                <script>
+                                                    var quill = new Quill('#editor4', {
+                                                        theme: 'snow'
+                                                    });
+                                                    $("body").on('DOMSubtreeModified', "#editor-parent4", function () {
+                                                        var items = document.getElementById('description4').value = quill.root.innerHTML
+
+                                                    })
+                                                </script>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-3 col-6 fs_12px mb-2">
+                                            <div>
+                                                <p class="mb-0">Swim Break</p>
+                                                <div class="d-flex gap-4">
+                                                    <div>
+                                                        <input type="radio" id="html" name="map_r" value="">
+                                                        <label for="html">Yes</label>
+                                                    </div>
+                                                    <div>
+                                                        <input type="radio" id="html" name="map_r" value="">
+                                                        <label for="html">Yes</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-6 fs_12px mb-2">
+                                            <div>
+                                                <p class="mb-0">Late Pickup</p>
+                                                <div class="d-flex gap-4">
+                                                    <div>
+                                                        <input type="radio" id="html" name="map_r" value="">
+                                                        <label for="html">Yes</label>
+                                                    </div>
+                                                    <div>
+                                                        <input type="radio" id="html" name="map_r" value="">
+                                                        <label for="html">Yes</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-6 fs_12px mb-2">
+                                            <div>
+                                                <p class="mb-0">Lunch Provided by Camp</p>
+                                                <div class="d-flex gap-4">
+                                                    <div>
+                                                        <input type="radio" id="html" name="map_r" value="">
+                                                        <label for="html">Yes</label>
+                                                    </div>
+                                                    <div>
+                                                        <input type="radio" id="html" name="map_r" value="">
+                                                        <label for="html">Yes</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="pills-image" role="tabpanel" aria-labelledby="pills-image-tab">
+
+                                <div class="container-fluid">
+                                    <p class="ps-md-5 mb-0 mt-4 text-center text-md-start">Upload images</p>
+                                    <div class="row multiple-img rounded-3 p-3 d-flex flex-wrap m-2 justify-content-md-start justify-content-center">
+                                        <div
+                                            class="gallery w-auto d-flex flex-wrap align-items-center justify-content-center">
+                                            <div class="plus-img">
+                                                <input type="file" multiple id="gallery-photo-add" name="image"
+                                                    style="display: none;" accept="image/*">
+                                                <label for="gallery-photo-add"
+                                                    class="d-flex align-items-center justify-content-center text-black fs-1 fw-bold m-2 rounded-3"><i
+                                                        class="bi bi-plus"></i></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm-start text-center">
+                                        <button class="btn_details py-2 px-3 fs_15px">Finish and Submit for Approval</button>
+                                        <button class=" py-2 px-3 fs_15px mt-sm-0 mt-2" data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                            style=" border: 1px solid #eb7e70; border-radius: 5px; color: #eb7e70;">Save
+                                            My Prograss</button>
+                                    </div>
+                                </div>
+                        </div>
+                      </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg_modal_header">
+                        <h5 class="modal-title" id="exampleModalLabel"><i class="bi bi-bell-fill"></i> Reminder</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center my-5 px-5">
+                        <h5 class="fw-bold mb-2">Reminder</h5>
+                        <p>Don't forget to come back and submit your camp for approval</p>
+                    </div>
+                    <div class=" text-center pb-5">
+                        <button type="button" class="px-5 py-2 bg_btn rounded-pill"
+                            data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            .icon_border{
+                border: 2px solid #EA7233;
+                background-color: #F6D0AC;
+                border-radius: 50%;
+                height: 18px;
+                width: 18px;
+                position: absolute;
+                top: 0px;
+                right: 20px;
+                }
+                .dash_Posetion{
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    color: black;
+                }
+        </style>
+    </section>
+    <!-- add and remove image js -->
+    <script type="text/javascript">
+        $(function() {
+        var imagesPreview = function(input, placeToInsertImagePreview) {
+            if (input.files) {
+            var filesAmount = input.files.length;
+            console.log(event.target);
+            for (i = 0; i < filesAmount; i++) {
+                var reader = new FileReader();
+                reader.onload = function(event) {
+                var image = $($.parseHTML('<img class="rounded-3 m-2" style = "border:2px solid #F9DFD9;">')).attr('src', event.target.result);
+                var removeBtn = $($.parseHTML('<div class="icon_border"><i class="bi bi-dash dash_Posetion"></i></div>')).click(function() {
+                    image.remove();
+                    $(this).remove();
+                });
+                $($.parseHTML('<div class="position-relative"></div>')).append(image, removeBtn).prependTo(placeToInsertImagePreview);
+                }
+                reader.readAsDataURL(input.files[i]);
+            }
+            }
+        };
+        $('#gallery-photo-add').on('change', function() {
+            imagesPreview(this, 'div.gallery');
+        });
+        });
+    </script>
+    <!-- add and remove image js -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+    <script src="{% static 'provider/js/main.js' %}"></script>
+
+</body>
+
+</html>

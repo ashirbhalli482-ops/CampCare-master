@@ -1,0 +1,171 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Activity/Camp detail</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://kit.fontawesome.com/088d3f36f9.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'superadmin/css/style.css' %}">
+</head>
+
+<body class="grey-light">
+    <!-- ===============main-temp================= -->
+        <section class="main-tem">
+            {% include 'superadmin/sidebar.html' %}
+            <!-- -----------------------
+                   main-content
+            ------------------------ -->
+            <div class="right-content p-0 main ">
+                <div class="nav_border py-3  ps-md-0 ps-sm-4 ps-2 d-flex gap-3">
+                    <a href="{{ request.META.HTTP_REFERER }}" class="my-auto"><button type="button"
+                            class="d-md-block d-none btn ms-3 back_button_style"><i class="bi bi-chevron-left"></i></button></a>
+                    <i class="fas fa-bars togg-btn text-dark position-relative me-2 my-auto"></i>
+                    <div class="d-flex justify-content-center" style="width: 82%;">
+                        <div class="bg-secondary rounded-3 header_box"><i class="bi bi-bank2 text-white"></i></div>
+                        <h5 class="my-auto ms-2 header_Color fs_15px">Camp/Care Details</h5>
+                    </div>
+                </div>
+                <div class="container-fluid">
+                    <div class="row mt-4">
+                        <div class="col">
+                            <div class="d-sm-flex justify-content-between">
+                                <div class="d-flex mb-3">
+                                    <a href="{{ request.META.HTTP_REFERER }}"><button type="button"
+                                            class="d-md-none d-block btn ms-3 back_button_style"><i
+                                                class="bi bi-chevron-left"></i></button></a>
+                                    <h5 class="my-auto ms-3">Camp Details</h5>
+                                </div>
+                                <!-- <div class="mx-sm-0 mx-3">
+                                    <a href="/provider/Camp/"><button class="btn-primary map_btn px-2 py-1"><i
+                                                class="bi bi-pencil-fill"></i></button></a>
+                                    <a href="/provider/AddSessionFrom/"><button
+                                            class="btn-primary map_btn px-4 py-1">Session</button></a>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-7 px-4">
+                            <div>
+                                <div>
+                                    <h4 class="mb-0 map_color">Availability</h4>
+                                    <p class="ms-2 fs_16">
+                                        {% if camp.visibility %}
+                                        Yes
+                                        {% else %}
+                                        No
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 map_color">Camp Title</h4>
+                                    <p class="ms-2 fs_16">{{camp.title}}</p>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 map_color">Location </h4>
+                                    <p class="ms-2 fs_16" id="camploc"><i class="bi bi-geo-alt-fill des-cl"></i> </p>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 map_color">Season:</h4>
+                                    <p class="ms-2 fs_16"> {{camp.season}} </p>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 map_color">Format:</h4>
+                                    <p class="ms-2 fs_16">{{camp.format}}</p>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 map_color">Age:</h4>
+                                    <p class="ms-2 fs_16"><span>From: {{camp.min_age}} </span> <span>To: {{camp.max_age}}</span>
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 map_color">Activity Type</h4>
+                                    <p class="ms-2 fs_16">{{camp.activity}}</p>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 map_color"> Area of Interest</h4>
+                                    <p class="ms-2 fs_16"> {{camp.interest}}</p>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 map_color"> Tags</h4>
+                                    <p class="ms-2 d-flex gap-3 fs_16" style="flex-wrap: wrap;">
+                                        {% for i in camp.tags.all %}
+                                        #{{forloop.counter}} {{i.name}}
+                                        {% endfor %}
+                                    </p>
+                                </div>
+                            </div>
+            
+                        </div>
+                        <div class="col-md-5 px-4">
+                            <div>
+                                {{camp.location|safe}}
+            
+                            </div>
+                        </div>
+                        <script>
+                            var iframe = document.querySelector("iframe");
+                            var src = iframe.getAttribute("src");
+                            var locationName = decodeURIComponent(src.split("!2s")[1].split('!')[0]).replace("+", " ");
+                            document.getElementById("camploc").innerHTML += locationName
+                        </script>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-10 px-4 mt-md-0 mt-5">
+                            <div>
+                                <div>
+                                    <h4 class="mb-0 map_color">Overview</h4>
+                                    <p class="mb-2 fw-bold"> {{camp.description|safe}}</p>
+                                </div>
+            
+            
+                                <div>
+                                    <h4 class="mb-0 map_color">Itinerary </h4>
+                                    <p>{{camp.Itinerary|safe}}</p>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 map_color"> Prerequisites</h4>
+                                    <p class="ms-2 fs_16"> {{camp.prerequisites|safe}}</p>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 map_color"> What to Bring</h4>
+                                    <p class="ms-2 fs_16"> {{camp.WhatToBring|safe}}</p>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 map_color"> Cancellation Policy</h4>
+                                    <p class="ms-2 fs_16"> {{camp.policy|safe}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 class="mb-3 map_color mx-sm-0 mx-3">Images </h4>
+                    <div class="d-flex f_r gap-3 mb-5">
+                        {% for i in campimg %}
+                        <img src="{{i.image.url}}" class="map_img_style" alt="">
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            </section>
+            <div class="bg-white pt-1 w-100 justify-content-center d-flex" style="position: fixed; bottom: 0;">
+                <p class="mb-0 fs_14 fs_10px">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+            </div>
+            <!-- Option 1: Bootstrap Bundle with Popper -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+                crossorigin="anonymous"></script>
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+            <script src="{% static 'provider/js/main.js' %}"></script>
+            
+            </body>
+            
+            </html>
+            

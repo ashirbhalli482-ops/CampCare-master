@@ -1,0 +1,443 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>home-2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+
+</head>
+
+<body class="main-bg">
+     <!-- ================== Start Nav ============== -->
+     <nav class="navbar navbar-light navbar-expand-lg bg-white header">
+        <div class="container">
+            <div class="d-flex align-items-center">
+                <a href="/" class="navbar-brand"><img src="{% static 'core/img/logo.png' %}" alt=""
+                        class="h-100 w-100 img-logo"></a>
+                <div>
+                    <h4 class="m-0 text-warning font-semi text-uppercase heading mytext fr_16">Camp Care</h4>
+                    <p class="m-0 des-cl font-semi fr_11">Concierge</p>
+                </div>
+            </div>
+            <button class="navbar-toggler mybtn2" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation" style="border-style: none;">
+                <span class=""><i class="bi bi-list"></i></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end position-relative py-2"
+                id="navbarSupportedContent">
+                {% if request.user.is_authenticated %}
+                <div class="">
+                    {% if request.user.role == "ADM" %}
+                    <a href="/superadmin/" >
+                        <button class="btn bg-secondary rounded-pill text-white me-2 py-2 px-4 mt-lg-0 mt-2 font-14">Super Admin Dashboard</button>
+                    </a>
+                    {% elif request.user.role == "CAP" %}
+                    <a href="/provider/" >
+                        <button class="btn bg-secondary rounded-pill text-white me-2 py-2 px-4 mt-lg-0 mt-2 font-14">Camp Provider Dashboard</button>
+                    </a>
+                    {% endif %}
+                </div>
+                <!-- <div class="dis-non pop-sec my-2 notify mt-lg-0 mt-3 ms-lg-0 ms-3">
+                    <i class="bi bi-heart-fill des-cl border-icon rounded-3 py-2 px-2 fs-6 me-2 mt-lg-0 mt-2 mb-2"></i>
+                    <div class="row mt-3 position-not notification">
+                        <div class="col-lg-12 col-md-9 shadow bg-white rounded-3 py-2 position-relative">
+                            <div class="fill-ab">
+                                <i class="bi bi-triangle-fill text-white"></i>
+                            </div>
+                            <div class="rounded-top py-3 border-bottom">
+                                <div class="d-flex px-3">
+                                    <div class="">
+                                        <i class="bi bi-heart-fill border-in des-cl rounded-3 px-2 py-2"></i>
+                                    </div>
+                                    <div class="ms-2">
+                                        <h6 class="des-cl font-semi m-0">My Favourites</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="overflow-sc4">
+                                <div
+                                    class="d-flex mt-2 flex-sm-row flex-column text-center justify-content-between orng-light2 p-2 rounded-3">
+                                    <div class="d-flex flex-sm-row flex-column text-sm-start">
+                                        <div>
+                                            <img src="{% static 'core/img/camp-1.png' %}" alt="" class="img-girl">
+                                        </div>
+                                        <div class="d-flex flex-column ps-2">
+                                            <h6 class="text-dark font-semi m-0">Play it all sports summer camp</h6>
+                                            <span class="text-secondary m-0">By kidzToProz</span>
+                                            <p class="text-dark m-0">Mon, Jun 12 +more dates</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm-end">
+                                        <div class="d-flex flex-column">
+                                            <i class="bi bi-heart-fill des-cl"></i>
+                                            <span class="m-0 text-dark">4.50/5.00</span>
+                                        </div>
+                                        <div>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star text-warning"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="d-flex mt-2 flex-sm-row flex-column text-center justify-content-between orng-light2 p-2 rounded-3">
+                                    <div class="d-flex flex-sm-row flex-column text-sm-start">
+                                        <div>
+                                            <img src="{% static 'core/img/camp-1.png' %}" alt="" class="img-girl">
+                                        </div>
+                                        <div class="d-flex flex-column ps-2">
+                                            <h6 class="text-dark font-semi m-0">Play it all sports summer camp</h6>
+                                            <span class="text-secondary m-0">By kidzToProz</span>
+                                            <p class="text-dark m-0">Mon, Jun 12 +more dates</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm-end">
+                                        <div class="d-flex flex-column">
+                                            <i class="bi bi-heart-fill des-cl"></i>
+                                            <span class="m-0 text-dark">4.50/5.00</span>
+                                        </div>
+                                        <div>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star text-warning"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="d-flex mt-2 flex-sm-row flex-column text-center justify-content-between orng-light2 p-2 rounded-3">
+                                    <div class="d-flex flex-sm-row flex-column text-sm-start">
+                                        <div>
+                                            <img src="{% static 'core/img/camp-1.png' %}" alt="" class="img-girl">
+                                        </div>
+                                        <div class="d-flex flex-column ps-2">
+                                            <h6 class="text-dark font-semi m-0">Play it all sports summer camp</h6>
+                                            <span class="text-secondary m-0">By kidzToProz</span>
+                                            <p class="text-dark m-0">Mon, Jun 12 +more dates</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm-end">
+                                        <div class="d-flex flex-column">
+                                            <i class="bi bi-heart-fill des-cl"></i>
+                                            <span class="m-0 text-dark">4.50/5.00</span>
+                                        </div>
+                                        <div>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star text-warning"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="d-flex mt-2 flex-sm-row flex-column text-center justify-content-between orng-light2 p-2 rounded-3">
+                                    <div class="d-flex flex-sm-row flex-column text-sm-start">
+                                        <div>
+                                            <img src="{% static 'core/img/camp-1.png' %}" alt="" class="img-girl">
+                                        </div>
+                                        <div class="d-flex flex-column ps-2">
+                                            <h6 class="text-dark font-semi m-0">Play it all sports summer camp</h6>
+                                            <span class="text-secondary m-0">By kidzToProz</span>
+                                            <p class="text-dark m-0">Mon, Jun 12 +more dates</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm-end">
+                                        <div class="d-flex flex-column">
+                                            <i class="bi bi-heart-fill des-cl"></i>
+                                            <span class="m-0 text-dark">4.50/5.00</span>
+                                        </div>
+                                        <div>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star text-warning"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="">
+                    <a href="{% url 'signout' %}"
+                        class="btn pri-btn mybtn border px-4 py-2 rounded-pill text-white mt-lg-0 mt-2 me-2 font-14">Signout</a>
+                </div>
+                {% else %}
+                <div class="">
+                    <a href="{% url 'signin' %}"
+                        class="btn pri-btn mybtn border px-4 py-2 rounded-pill text-white mt-lg-0 mt-2 me-2 font-14">Signin</a>
+                </div>
+                <div class="mt-lg-0 mt-2">
+                    <a href="{% url 'core:signup' %}"
+                        class="text-dark text-decoration-none font-14 fw-bold mt-md-0 mt-lg-0 mt-3">
+                        <h3 class="m-0 font-14">Create Account</h3>
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <!-- ------------------------- Search section --------------  -->
+    <section class="search-sec mt-3 py-4">
+        <div class="container">
+            <div class="row mx-md-0 mx-3">
+                <!-- <div class="col-xl-7 col-lg-10 shadow rounded-4 p-4  bg-white">
+                    <h2 class="des-cl fs-4">Search here</h2>
+                    <div class="row align-items-center gx-2">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center border-in rounded-3 px-2">
+                                <i class="bi bi-search des-cl"></i>
+                                <input type="search" placeholder="Search for activity"
+                                    class="form-control shadow-none bg-white border-0 input_height">
+                            </div>
+                        </div>
+                        <div class="col-md-5 col-sm-6  mt-sm-0 mt-3">
+                            <div class="d-flex align-items-center border-in rounded-3 px-2">
+                                <i class="bi bi-geo-alt-fill des-cl"></i>
+                                <input type="search" placeholder="Location/Zip Code"
+                                    class="form-control shadow-none bg-white border-0 input_height">
+                            </div>
+                        </div>
+                        <div class="col-sm-1 mt-md-0 mt-2 text-center">
+                            <button class="d-grid text-decoration-none rounded-3 pri-btn border-0 text-white py-1 px-2 fs-5 input_height wd_50p"> <span class="d-flex  justify-content-center gap-2 my-auto"><i class="bi bi-search my-auto"></i><span class="d-sm-none d-block my-auto">Search</span></span></button>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+            <div class="row mt-3">
+                <div class="col-lg-7 col-md-11 p-2">
+                    <h2 class="text-dark mx-md-0 mx-3 font_20 text-sm-start text-center">"East Bay Flag Football" camps, classes & events near Palo Alto
+                    </h2>
+                </div>
+                <div class="col-12 d-flex justify-content-sm-start justify-content-center flex-wrap">
+                   
+                    <div class="main">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search by title tags or season or format"
+                            id="search_keyword">
+                        <div class="input-group-append">
+                            <button class="btn btn-secondary" type="button" id="search">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    let search
+                    async function SearchKeyword() {
+                        search = document.getElementById("search_keyword").value
+                        BuildURL()
+                        
+                    }
+                    document.getElementById("search").addEventListener("click", async () => {
+                        SearchKeyword()
+                    })
+                    document.getElementById("search_keyword").addEventListener("keypress", async function(event) {
+                        if (event.keyCode === 13) {
+                            SearchKeyword()
+                        }
+                        });
+                </script>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 bg-camp p-3 mt-3 rounded-3">
+                    <div class="row" id="campdata">
+                        <div class="d-md-flex justify-content-between">
+                                <div class=" mx-sm-0 mx-2">
+                                    <h2 class="text-center text-md-start">Featured:</h2>
+                                </div>
+                                <div class=" mx-sm-0 mx-2">
+                                    <select class="form-select shadow-none">
+                                        <option selected>Featured</option>
+                                        <option value="1">Alphabetical A-Z</option>
+                                        <option value="2">Alphabetical Z-A</option>
+                                        <option value="3">Popular</option>
+                                        <option value="3">Most recently added</option>
+                                        <option value="3">Proximity</option>
+                                    </select>
+                                </div>
+                        </div>
+                     
+                      
+                       
+                       
+                    </div>
+                    <div class="row mt-3" style="--bs-gutter-x: 0;">
+        <div class="col-lg-12 pb-3">
+            <nav aria-label="Page navigation example">
+                <ul class="pagination job-pagination mb-0 justify-content-center">
+                    <li class="page-item" id="previous-button">
+                        <a class="page-link" href="javascript:void(0)" tabindex="-1">
+                            <i class="mdi mdi-chevron-double-left fs-15"></i>
+                        </a>
+                    </li>
+                    <li class="page-item active" id="current-page"><a class="page-link" id="page-number"
+                            href="javascript:void(0)">1</a></li>
+                    <li class="page-item" id="next-button">
+                        <a class="page-link" href="javascript:void(0)">
+                            <i class="mdi mdi-chevron-double-right fs-15"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div><!--end col-->
+    </div>
+    <script>
+        document.getElementById("previous-button").addEventListener("click", async () => {
+            newUrl = previous
+            getdata()
+        })
+        document.getElementById("next-button").addEventListener("click", async () => {
+            newUrl = next
+            getdata()
+        })
+    </script>
+                </div>
+                
+                <!-- <div class="col-lg-4 mt-3 mb-5 pb-sm-0 pb-5 ">
+                    <div class="rounded-3  mx-sm-0 mx-2">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3368.51493041816!2d74.4453555147684!3d32.40536228108574!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2s!4v1678357440623!5m2!1sen!2s" width="600" height="600" style="border:0; width: 100%; border-radius: 15px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div> -->
+        </div>
+    </section>
+      <!-- ----------------- footer ---------------  -->
+      <footer class="bg-camp mt-5">
+        <div class="container">
+            <div class="row position-relative align-items-center mt-5 mx-2">
+                <div class="col-xl-8 col-lg-9 col-md-11 mt-3 pri-btn py-3 px-3 px-sm-5 footer-bor pos-ab2">
+                    <div class="row align-items-center">
+                        <div class="col-sm-4 text-center text-sm-start mb-2 mb-sm-0">
+                            <h4 class="font_20 mb-0">Sign up for our Newsletter</h4>
+                        </div>
+                        <div class="col-sm-8">
+                           <form action="">
+                            <div class="row gx-2">
+                                <div class="col-sm-5 mb-2 mb-sm-0 my-auto">
+                                    <input type="text" class="form-control bg-input shadow-none input_height" placeholder="Name">
+                                </div>
+                                <div class="col-sm-5 mb-2 mb-sm-0 my-auto">
+                                    <input type="email" class="form-control bg-input shadow-none input_height" placeholder="Email">
+                                </div>
+                                <div class="col-sm-2 mb-2 mb-sm-0">
+                                    <i class="fas fa-paper-plane text-white bg-dark p-2 rounded-3 mt-1 input_height wd_50p send_style"></i>
+                                    <style>
+                                        .send_style{
+                                        align-items: center;
+                                        display: flex;
+                                        justify-content: center;
+                                    }
+                                    </style>
+                                </div>
+                            </div>
+                           </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5 pt-sm-0 pt-4 align-items-baseline px-3">
+                <div class="col-lg-6 col-sm-8 mt-4 text-sm-start text-center">
+                    <img src="{% static 'core/img/logo-2.png' %}" alt="logo" class="img-fluid footer_logo">
+                    <p class="mt-2 text-footer font-14">In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content.</p>
+                </div>
+                <div class="col-lg-2 col-sm-4 text-sm-start text-center ">
+                    <ul class="list-unstyled">
+                        <li class="text-dark font-semi">Pages:</li>
+                        <li><a href="/ContactUs/" class="text-decoration-none text-footer font-14">About Us/Contact Us</a></li>
+                         
+                        <li><a href="/FAQs/" class="text-decoration-none text-footer font-14">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <p class="text-center m-0 mt-sm-4 border-top fs_10px">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let newUrl
+    let next, previous
+    let row = document.getElementById("campdata")
+    async function BuildURL() {
+        const urlParams = new URLSearchParams();
+        if (search)
+            urlParams.append('camp', search);
+        newUrl = `/api/Camps/?status=APP&` + urlParams.toString()
+        
+        getdata()
+    }
+
+        async function getdata() {
+        row.innerHTML = `
+        <div class="text-center mt-3">
+            <span class="loader"></span>
+        </div>`;
+        const response = await fetch(newUrl);
+        var data = await response.json();
+        data.previous ? document.getElementById("previous-button").classList.remove("LiDisable") : document.getElementById("previous-button").classList.add("LiDisable")
+        data.next ? document.getElementById("next-button").classList.remove("LiDisable") : document.getElementById("next-button").classList.add("LiDisable")
+        document.getElementById('page-number').innerHTML = data.page;
+        next = data.next
+        previous = data.previous
+        // console.log(data);
+        row.innerHTML = ""
+        for (let index = 0; index < data.results.length; index++) {
+            const element = data.results[index];
+            console.log(element);
+            row.innerHTML += `
+           <div class="col-md-4 col-sm-6 mt-3">
+                            <div class="position-relative shadow play-bor1 mx-sm-0 mx-2">
+                             <div class="heart_posetion_ralitive">
+                                 <a href="/camp-detail/${element.id}/" class="d-flex">
+                                   <img width="100%" src="${element.image}" class="img_rounded" alt="">
+                                 </a>
+                                 <span class = "heart position-ab  pri-btn rounded-3 px-2">
+                                     <input class="heart_input" type="checkbox" id="heart0">
+                                     <label class="heart_lable" for="heart0">&#9829</label>
+                                 </span>
+                             </div>
+                             <div class="bg-white p-3 play-bor d-flex flex-column d-flex flex-column">
+                                 <h5 class="fs-5 text-dark">${element.title}</h5>
+                                 <span class="text-secondary m-0 d-block fs-6">by ${element.creator.fullname}</span>
+                                 <span class=" text-dark m-0 d-block"> ${element.season}</span>
+                                
+                             </div>
+                              </div>
+                        </div>
+                     `
+        }
+    };
+    </script>
+    <script>
+        const queryString = window.location.search;
+const urlParams2 = new URLSearchParams(queryString);
+const value = urlParams2.get('value');
+if (value)
+newUrl = `/api/Camps/?status=APP&` + `camp=${value}`
+else
+newUrl = `/api/Camps/?status=APP&`
+getdata()
+    </script>
+</body>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+<script src="{% static 'core/js/main.js' %}"></script>
+
+</html>
+
+

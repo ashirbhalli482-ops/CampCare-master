@@ -1,0 +1,160 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizations Detail</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://kit.fontawesome.com/088d3f36f9.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'superadmin/css/style.css' %}">
+</head>
+
+<body class="grey-light">
+    <!-- ===============main-temp================= -->
+        <section class="main-tem">
+            {% include 'superadmin/sidebar.html' %}
+            <!-- -----------------------
+                   main-content
+            ------------------------ -->
+            <div class="right-content p-0 d-flex flex-column">
+                <div>
+                    <div class="d-flex py-2 px-2 flex-wrap align-items-center justify-content-between table_header_color">
+                        <div class="d-flex align-items-center my-2">
+                            <a href="approve-new-organization.html" class="text-decoration-none d-md-block d-none text-secondary pe-2"><i class="bi bi-chevron-left text-secondary fs-5 border border-white p-2 rounded-3 me-2"></i></a>
+                            <i class="fas fa-bars togg-btn  text-dark position-relative me-2 ms-2 mt-1"></i>
+                            <h1 class="fs-3 mb-0 px-0 me-2 poor-richard">
+                                Organization Details
+                            </h1>
+                        </div>
+                    </div>
+                    <div class="mx-3 mt-md-0 mt-3 ">
+                        <a href="approve-new-organization.html" class="text-decoration-none d-block d-md-none text-secondary pe-2"><i class="bi bi-chevron-left text-secondary fs-5 border border-dark p-2 rounded-3 me-2 "></i></a>
+                        <section class="py-5 bg-1">
+                                <div class="row">
+                                    <!-- First Coulmn -->
+                                    <div class="col-lg-4 col-sm-6 px-xl-5 px-lg-2">
+                                        <div class="d-flex flex-sm-row flex-column justify-content-sm-between">
+                                            <div>
+                                                <h5>ID</h5>
+                                                <p>9044f</p>
+                                            </div>
+                                            <div>
+                                                <h5>Full Name</h5>
+                                                <p>Username</p>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4">
+                                            <h5>Zip Code</h5>
+                                            <p>51310</p>
+                                        </div>
+                                        <div class="mt-4">
+                                            <h5>User Email</h5>
+                                            <p>Username@gmail.com</p>
+                                        </div>
+                                    </div>
+                                    <!-- Second Coulmn -->
+                                    <div class="col-lg-4 col-sm-6 px-xl-5 pc-lg-2 border-d ">
+                                        <div>
+                                            <h5>Organization Name</h5>
+                                            <p>Alexandria Soccer Association</p>
+                                        </div>
+                                        <div class="mt-4">
+                                            <h5>Phone</h5>
+                                            <p>+1 778 9389 8387 3838</p>
+                                        </div>
+                                        <div class="mt-4">
+                                            <h5>Org Contact Name</h5>
+                                            <p>Ben Hawkins, Camps & Tournament Director</p>
+                                        </div>
+                                    </div>
+                                    <!-- Third Coulmn -->
+                                    <div class="col-lg-4 border-d px-xl-5 px-lg-2 ">
+                                        <div>
+                                            <h5>Website</h5>
+                                            <p>https://alexandria-soccer.org/</p>
+                                        </div>
+                                        <div class="mt-4">
+                                            <h5>Email</h5>
+                                            <p>ben@alexandria-soccer.org</p>
+                                        </div>
+                                        <div class="mt-4">
+                                            <h5>About Camp Locations</h5>
+                                            <p>"East Bay Flag Football" camps, classes &
+                                                events near Palo Alto</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-5 px-lg-5 ">
+                                    <div class="col-12">
+                                    <h4>About the Organization</h4>
+                                    <p>Alexandria Soccer Association (ASA) is a 501(c)(3) non-profit organization, established in 1970 in Alexandria, Virginia. ASA offers soccer programs for citizens of all abilities and ages in the city limits of Alexandria, though our programming is open to ALL city residents and non-residents. ASA programs are intended to develop good character, mental and physical fitness, and interpersonal skills through soccer activities. Sportsmanship, social skills, and self-esteem are developed by player participation and regular interaction with volunteer and professional coaches.</p>
+                                    </div>
+                                </div>
+                                <!-- Dropdown -->
+                                <div class="row mt-4 px-lg-5">
+                                    <div class="col-xl-3 col-lg-4 col-6 t-nav">
+                                        <div class="dropdown">
+                                            <button type="button" class="btn text-start w-100 dropdown-toggle shadow-none s_width border border-danger text-danger" data-bs-toggle="dropdown">
+                                              Action
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                              <li><a class="dropdown-item" href="#">Approve</a></li>
+                                              <li data-bs-toggle="modal" data-bs-target="#myOrganization"><a class="dropdown-item" href="#">Reject</a></li>
+                                            </ul>
+                                          </div>
+                                    </div>
+                                </div>
+                                <!-- Button -->
+                                <div class="row mt-3 px-lg-5 ">
+                                    <div class="col-xl-3 col-lg-4 col-6">
+                                    <button class="py-2 w-100 b_color_2 rounded-3 border-3 btn_clr text-white px-5" style="border-style: none;" >Save</button>
+                                    </div>
+                                </div>
+                        </section>
+                    </div>
+                </div>
+                <div class="bg-white pt-1 w-100 justify-content-center d-flex mt-auto">
+                    <p class="mb-0 fs_14 text-center FS_10px">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+                </div>
+             </div>
+             <!-- reject popup start-->
+             <!-- The Modal -->
+             <div class="modal" id="myOrganization">
+                <div class="modal-dialog modal-dialog-centered">
+                  <div class="modal-content">
+
+                    <!-- Modal Header -->
+                    <div class="modal-header modal_header_color">
+                      <h5 class="modal-title"><i class="bi bi-bell-fill"></i> Rejection</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <!-- Modal body -->
+                    <div class="modal-body px-5">
+                      <p class="text-center">Reason</p>
+                      <textarea class="form-control my-4 shadow_1" id="exampleFormControlTextarea1" rows="5"></textarea>
+                    </div>
+
+                    <!-- Modal footer -->
+                    <div class="px-5 pb-4 d-flex justify-content-between">
+                      <button type="button" class="py-2 btn_mix_color rounded-pill px-5 text-white">Confirm</button>
+                      <button type="button" class="py-2 btn_mix_border rounded-pill px-5" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+               <!-- reject popup end-->
+        </section>
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="{% static 'superadmin/js/main.js' %}"></script>
+</body>
+
+</html>

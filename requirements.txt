@@ -1,0 +1,12 @@
+Django
+django-crispy-forms
+Pillow
+psycopg2
+six
+whitenoise
+django-environ
+boto3
+django-storages
+pre-commit
+djangorestframework
+django-filter

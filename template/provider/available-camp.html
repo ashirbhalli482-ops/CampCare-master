@@ -1,0 +1,300 @@
+{% load static %}
+{% include 'Provider/base.html' %}
+            <!-- -----------------------
+                   main-content
+            ------------------------ -->
+            <div class="right-content p-0 main ">
+                <div class="nav_border py-3 justify-content-between ps-md-0 ps-2 d-flex gap-3">
+                    <a href="./index.html" class="btn ms-3 text-decoration-none d-md-block d-none my-auto" style="border: 1px solid white;"><i class="bi bi-chevron-left"></i></a>
+                    <div class="d-flex">
+                        <i class="fas fa-bars togg-btn text-dark position-relative me-2 my-auto"></i>
+                        <div class="header_box bg-secondary rounded-3"><i class="bi bi-bank2 px-2 text-white"></i></div>
+                        <h5 class="my-auto ms-2 header_Color fs_15px">Available Camps</h5>
+                    </div>
+                   <div class="my-auto me-2"><a href="./available_create_newcamp_back.html" style="text-decoration: none;"><button class="d-flex ms-auto btn_details py-2 px-sm-3 px-2 fs_12px">Create New</button></a></div>
+                </div>
+                <div class="container-fluid">
+                    <div class="row ps-4 mt-4">
+                        <div class="d-flex gap-3">
+                            <div><a href="./index.html" class="btn text-decoration-none d-md-none d-block back_button_style"><i class="bi bi-chevron-left"></i></a></div>
+                            <div>
+                                <h3 class="text-dark">7 Available Camps</h3>
+                                <p class="text-secondary">Spring 2023</p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="fix_div right_sidebar_scroll" style="height: 68vh; overflow-y: scroll;">
+                        <div class="row bg-white rounded-3 shadow mx-4 my-3 p-3">
+                            <div class="col-xl-2 bg_photo">
+                                <div>
+                                    <div class="text-xl-start text-center">
+                                        <img src="{% static 'provider/img/detail_img_2.png' %}" class="img-fluid mt-xl-4" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-7">
+                                <div class="">
+                                    <div>
+                                        <div class="d-md-flex justify-content-between"><p class="mb-0 fs_14 fw-bold" style="color: #4BA022;">Available</p></div>
+                                        <h5 class="fw-bold">Camp Title Here</h5>
+                                        <p class="fs_14 in_border">In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate <span id="dots"><button class="read_more" onclick="myFunction()" id="myBtn">Read more</button></span><span id="more">holder text commonly used to demonstrate the visual form of a document or a</span></p>
+                                        <div class="d-lg-flex gap-3">
+                                            <p class="mb-0 fs_14 white_space"><i class="bi bi-geo-alt-fill me-1"></i>Camp location will come here</p>
+                                            <span class="fw-bold fs_14 white_space">Season :</span><span class="text-danger fs_14 white_space">Summer</span>
+                                            <span class="fw-bold fs_14 white_space">Time :</span><span class="text-danger fs_14 white_space">Full day</span>
+                                        </div>
+
+                                        <style>
+                                            #more {display: none;}
+                                            .white_space{
+                                                white-space: nowrap;
+                                            }
+                                        </style>
+                                        <script>
+                                            function myFunction() {
+                                                var dots = document.getElementById("dots");
+                                                var moreText = document.getElementById("more");
+                                                var btnText = document.getElementById("myBtn");
+
+                                                if (dots.style.display === "none") {
+                                                    dots.style.display = "inline";
+                                                    btnText.innerHTML = "Read more";
+                                                    moreText.style.display = "none";
+                                                } else {
+                                                    dots.style.display = "none";
+                                                    btnText.innerHTML = "Read less";
+                                                    moreText.style.display = "inline";
+                                                }
+                                                }
+                                        </script>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 mt-xl-0 mt-2 pe-2">
+                                <div class="outer-div d-xl-block justify-content-between d-flex ">
+                                    <div class="text-end pb-xl-5 first-div">
+                                        <button class="px-2 py-1 btn_session" data-bs-toggle="modal" data-bs-target="#myModal123"><i class="bi bi-trash-fill"></i></button>
+                                    </div>
+                                    <div class=" text-end mt-xl-4 second-div my-auto">
+                                        <a href="./available_manage_session_back.html"><button class="py-1 px-sm-3 px-2 btn_session fs_12px">Session</button></a>
+                                        <a href="./available_camp_Details_back.html"><button class="py-1 px-sm-3 px-2 btn_details fs_12px">Details</button></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row bg-white rounded-3 shadow mx-4 my-3 p-3">
+                            <div class="col-xl-2 bg_photo">
+                                <div>
+                                    <div class="text-xl-start text-center">
+                                        <img src="{% static 'provider/img/detail_img_2.png' %}" class="img-fluid mt-xl-4" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-7">
+                                <div class="">
+                                    <div>
+                                        <div class="d-md-flex justify-content-between"><p class="mb-0 fs_14 fw-bold"style="color: #4BA022;">Available</p></div>
+                                        <h5 class="fw-bold">Camp Title Here</h5>
+                                        <p class="fs_14 in_border">In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate <span id="dots1"><button class="read_more" onclick="myFunction1()" id="myBtn1">Read more</button></span><span id="more1">holder text commonly used to demonstrate the visual form of a document or a</span></p>
+                                        <div class="d-lg-flex gap-3">
+                                            <p class="mb-0 fs_14 white_space"><i class="bi bi-geo-alt-fill me-1"></i>Camp location will come here</p>
+                                            <span class="fw-bold fs_14 white_space">Season :</span><span class="text-danger fs_14 white_space">Summer</span>
+                                            <span class="fw-bold fs_14 white_space">Time :</span><span class="text-danger fs_14 white_space">Full day</span>
+                                        </div>
+
+                                        <style>
+                                            #more1 {display: none;}
+                                        </style>
+                                        <script>
+                                            function myFunction1() {
+                                                var dots = document.getElementById("dots1");
+                                                var moreText = document.getElementById("more1");
+                                                var btnText = document.getElementById("myBtn1");
+
+                                                if (dots.style.display === "none") {
+                                                    dots.style.display = "inline";
+                                                    btnText.innerHTML = "Read more";
+                                                    moreText.style.display = "none";
+                                                } else {
+                                                    dots.style.display = "none";
+                                                    btnText.innerHTML = "Read less";
+                                                    moreText.style.display = "inline";
+                                                }
+                                                }
+                                        </script>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 mt-xl-0 mt-2 pe-2">
+                                <div class="outer-div d-xl-block justify-content-between d-flex ">
+                                    <div class="text-end pb-xl-5 first-div">
+                                        <button class="px-2 py-1 btn_session" data-bs-toggle="modal" data-bs-target="#myModal"><i class="bi bi-trash-fill"></i></button>
+                                    </div>
+                                    <div class=" text-end mt-xl-4 second-div my-auto">
+                                        <button class="py-1 px-sm-3 px-2 btn_session fs_12px">Session</button>
+                                        <button class="py-1 px-sm-3 px-2 btn_details fs_12px">Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row bg-white rounded-3 shadow mx-4 my-3 p-3">
+                            <div class="col-xl-2 bg_photo">
+                                <div>
+                                    <div class="text-xl-start text-center">
+                                        <img src="{% static 'provider/img/detail_img_2.png' %}" class="img-fluid mt-xl-4" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-7">
+                                <div class="">
+                                    <div>
+                                        <div class="d-md-flex justify-content-between"><p class="mb-0 fs_14 fw-bold"style="color: #4BA022;">Available</p></div>
+                                        <h5 class="fw-bold">Camp Title Here</h5>
+                                        <p class="fs_14 in_border">In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate <span id="dots2"><button class="read_more" onclick="myFunction2()" id="myBtn2">Read more</button></span><span id="more1">holder text commonly used to demonstrate the visual form of a document or a</span></p>
+                                        <div class="d-lg-flex gap-3">
+                                            <p class="mb-0 fs_14 white_space"><i class="bi bi-geo-alt-fill me-1"></i>Camp location will come here</p>
+                                            <span class="fw-bold fs_14 white_space">Season :</span><span class="text-danger fs_14 white_space">Summer</span>
+                                            <span class="fw-bold fs_14 white_space">Time :</span><span class="text-danger fs_14 white_space">Full day</span>
+                                        </div>
+
+                                        <style>
+                                            #more2 {display: none;}
+                                        </style>
+                                        <script>
+                                            function myFunction2() {
+                                                var dots = document.getElementById("dots2");
+                                                var moreText = document.getElementById("more2");
+                                                var btnText = document.getElementById("myBtn2");
+
+                                                if (dots.style.display === "none") {
+                                                    dots.style.display = "inline";
+                                                    btnText.innerHTML = "Read more";
+                                                    moreText.style.display = "none";
+                                                } else {
+                                                    dots.style.display = "none";
+                                                    btnText.innerHTML = "Read less";
+                                                    moreText.style.display = "inline";
+                                                }
+                                                }
+                                        </script>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 mt-xl-0 mt-2 pe-2">
+                                <div class="outer-div d-xl-block justify-content-between d-flex ">
+                                    <div class="text-end pb-xl-5 first-div">
+                                        <!-- <button class="p-2 btn_session"><img src="{% static 'provider/img/copy_img.png' %}" width="20px" alt=""></button> -->
+                                        <button class="px-2  py-1 btn_session" data-bs-toggle="modal" data-bs-target="#myModal"><i class="bi bi-trash-fill"></i></button>
+                                    </div>
+                                    <div class=" text-end mt-xl-4 second-div my-auto">
+                                        <button class="py-1 px-sm-3 px-2 btn_session fs_12px">Session</button>
+                                        <button class="py-1 px-sm-3 px-2 btn_details fs_12px">Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row bg-white rounded-3 shadow mx-4 my-3 p-3">
+                            <div class="col-xl-2 bg_photo">
+                                <div>
+                                    <div class="text-xl-start text-center">
+                                        <img src="{% static 'provider/img/detail_img_2.png' %}" class="img-fluid mt-xl-4" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-7">
+                                <div class="">
+                                    <div>
+                                        <div class="d-md-flex justify-content-between"><p class="mb-0 fs_14 fw-bold"style="color: #4BA022;">Available</p></div>
+                                        <h5 class="fw-bold">Camp Title Here</h5>
+                                        <p class="fs_14 in_border">In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate <span id="dots3"><button class="read_more" onclick="myFunction3()" id="myBtn3">Read more</button></span><span id="more3">holder text commonly used to demonstrate the visual form of a document or a</span></p>
+                                        <div class="d-lg-flex gap-3">
+                                            <p class="mb-0 fs_14 white_space"><i class="bi bi-geo-alt-fill me-1"></i>Camp location will come here</p>
+                                            <span class="fw-bold fs_14 white_space">Season :</span><span class="text-danger fs_14 white_space">Summer</span>
+                                            <span class="fw-bold fs_14 white_space">Time :</span><span class="text-danger fs_14 white_space">Full day</span>
+                                        </div>
+
+                                        <style>
+                                            #more3 {display: none;}
+                                        </style>
+                                        <script>
+                                            function myFunction3() {
+                                                var dots = document.getElementById("dots3");
+                                                var moreText = document.getElementById("more3");
+                                                var btnText = document.getElementById("myBtn3");
+
+                                                if (dots.style.display === "none") {
+                                                    dots.style.display = "inline";
+                                                    btnText.innerHTML = "Read more";
+                                                    moreText.style.display = "none";
+                                                } else {
+                                                    dots.style.display = "none";
+                                                    btnText.innerHTML = "Read less";
+                                                    moreText.style.display = "inline";
+                                                }
+                                                }
+                                        </script>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 mt-xl-0 mt-2 pe-2">
+                                <div class="outer-div d-xl-block justify-content-between d-flex ">
+                                    <div class="text-end pb-xl-5 first-div">
+                                        <!-- <button class="p-2 btn_session"><img src="{% static 'provider/img/pencil.png' %}" width="20px" alt=""></button> -->
+                                        <button class="px-2 py-1 btn_session" data-bs-toggle="modal" data-bs-target="#myModal"><i class="bi bi-trash-fill"></i></button>
+                                    </div>
+                                    <div class=" text-end mt-xl-4 second-div my-auto">
+                                        <button class="py-1 px-sm-3 px-2 btn_session fs_12px">Session</button>
+                                        <button class="py-1 px-sm-3 px-2 btn_details fs_12px">Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white pt-1 w-100 justify-content-center d-flex mt-auto" style="position: fixed;bottom: 0;">
+                    <p class="mb-0 fs_14 fs_10px">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+                </div>
+            </div>
+
+        </section>
+        <!-- The Modal -->
+            <div class="modal" id="myModal123">
+                <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                    <!-- Modal Header -->
+                    <div class="modal-header bg_modal_header">
+                        <i class="bi bi-bell-fill"></i>
+                        <h5 class="m-0 ps-2">Delete Camp</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <!-- Modal body -->
+                    <div class="modal-body">
+                        <h5 class="text-center my-3">Request to Delete a Camp</h5>
+                        <p class="text-center px-3 my-4">Are you sure you want to request admin to delete this camp?</p>
+                    </div>
+
+                    <!-- Modal footer -->
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <button class="pri-btn px-4 text-white text-center rounded-pill border py-2" >Yes Continue</button>
+                        </div>
+                        <div class="mb-3">
+                            <button class="border-ch px-5  text-center rounded-pill des-cl py-2" style="background-color: transparent;" data-bs-dismiss="modal">Cancel</button>
+                        </div>
+                    </div>
+
+                </div>
+                </div>
+            </div>
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="{% static 'provider/js/main.js' %}"></script>
+
+</body>
+</html>

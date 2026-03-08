@@ -1,0 +1,240 @@
+{% load static %}
+{% include 'Provider/base.html' %}
+<!-- -----------------------
+                   main-content
+            ------------------------ -->
+<div class="right-content p-0 main ">
+    <div class="nav_border py-3  ps-lg-0 ps-4 d-flex gap-lg-3">
+        <i class="fas fa-bars togg-btn text-dark position-relative me-2 my-auto"></i>
+        <div class="d-flex justify-content-center" style="width: 100%;">
+            <div class="header_box bg-secondary rounded-3"><img src="{% static 'provider/img/dashboard.png' %}" alt="">
+            </div>
+            <h5 class="my-auto ms-2 header_Color fs_15px">Camp Provider Dashboard</h5>
+        </div>
+    </div>
+    <div class="px-4">
+        <div class="row py-4">
+            <div class="col-lg-6 col-xl-4  mb-4">
+                <div class="align-items-start bg_div px-3 py-3 rounded-3 shadow">
+                    <div>
+                        <h5 class="fs-6 mb-0 fs_26">My Camps by Season , with Availability.</h5>
+                        <div class="table-responsive hide_scroll" style="height: 13rem; overflow-y: auto;">
+                            <table class="table mt-4" style="font-size: 14px;">
+                                <tr>
+                                    <th>Season</th>
+                                    <th>Available</th>
+                                    <th>Not Available</th>
+                                </tr>
+                                <tr>
+                                    <td>Spring 2023</td>
+                                    <td class="text-center"><a href="available-camp.html"
+                                            class="text-dark text-decoration-none">7</a></td>
+                                    <td class="text-center">1</td>
+                                </tr>
+                                <tr>
+                                    <td>Summer 2023</td>
+                                    <td class="text-center">15</td>
+                                    <td class="text-center">3</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-xl-4 mb-4">
+                <div class="d-flex align-items-start bg_div px-3 py-3 rounded-3 shadow">
+                    <div>
+                        <h5 class="fs-6 mb-0 fs_28">Need Help? :</h5>
+                        <p class="mb-0" style="font-size: 12px;">Email us at </p>
+                        <p class="email_border py-2 px-xl-4 px-2 ">info@campconcierge.com</p>
+                        <p class="fs_12">Interested in learning more about how you can connect with our CSS families ?
+                        </p>
+                        <p class="fs_14" style="color: #EB7E45;">Click here</p>
+                        <a href="https//linktopageaboutadvertising/FAQs"
+                            class="link_size m-0">https//linktopageaboutadvertising/FAQs</a>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid ">
+                <div class="d-flex px-4 gap-4 box_div_bg hide_scroll py-3 mx-0" style="flex-wrap: wrap;">
+                    <div class="">
+                        <div class="fw_238px">
+                            <p class="fs_26 mb-0">My Camps, by Status</p>
+                            <p class="mb-0 fs_12">Review this section the see where your campus are in the approval
+                                process ! If they are all in approved you's all set! Otherwise, click on each of the
+                                other boxes to take action to get your camps showing in Camp Care Concierge searches!
+                            </p>
+                        </div>
+                    </div>
+                    <ul class="nav nav-pills mb-3 gap-4" id="pills-tab" role="tablist">
+                        <li id="SAV" class="nav-item my-auto" role="presentation" onclick="ListCamps('SAV',''),GetStatus(this.id)">
+                            <div class=" box_posetion_reletive active" style="width: 105px;" id="pills-home-tab"
+                                type="button" role="tab">
+                                <div class="box_register py-1 px-2"><i class="bi bi-clipboard-minus"></i></div>
+                                <div class="bg-white p-2 box_rounded" style="height: 105px;">
+                                    <p class="boxes_font mb-1 mt-3 ">New- <br> Not yet Submitted</p>
+                                    <h3 class="mb-1">{{SAV}}</h3>
+                                </div>
+                            </div>
+                        </li>
+                        <li id="SUB" class="nav-item my-auto" role="presentation" onclick="ListCamps('SUB',''),GetStatus(this.id)">
+                            <div class=" box_posetion_reletive" id="pills-profile-tab" type="button" role="tab" style="width: 105px;">
+                                <div class="box_register py-1 px-2"><i class="bi bi-clipboard-minus"></i></div>
+                                <div class="bg-white p-2 box_rounded" style="height: 105px;">
+                                    <p class="boxes_font mb-1 mt-3 ">Submitted- <br> Awaiting Approval</p>
+                                    <h3 class="mb-1">{{SUB}}</h3>
+                                </div>
+                            </div>
+                        </li>
+                        <li id="APP" class="nav-item my-auto" role="presentation" onclick="ListCamps('APP',''),GetStatus(this.id)">
+                            <div class=" box_posetion_reletive" id="pills-Approved-tab" type="button" role="tab" style="width: 105px;">
+                                <div class="box_register py-1 px-2"><i class="bi bi-clipboard-minus"></i></div>
+                                <div class="bg-white p-2 box_rounded" style="height: 105px;">
+                                    <p class="boxes_font mb-1 mt-3 ">Approved- <br>Action</p>
+                                    <h3 class="mb-1">{{APP}}</h3>
+                                </div>
+                            </div>
+                        </li>
+                        <li id="REJ" class="nav-item my-auto" role="presentation" onclick="ListCamps('REJ',''),GetStatus(this.id)">
+                            <div class=" box_posetion_reletive" id="pills-contact-tab" type="button" role="tab" style="width: 105px;">
+                                <div class="box_register py-1 px-2"><i class="bi bi-clipboard-minus"></i></div>
+                                <div class="bg-white p-2 box_rounded" style="height: 105px;">
+                                    <p class="boxes_font mb-1 mt-3 ">Rejected- <br> Review Required</p>
+                                    <h3 class="mb-1">{{REJ}}</h3>
+                                </div>
+                            </div>
+                        </li>
+                        <li id="PAS" class="nav-item my-auto" role="presentation" onclick="ListCamps('PAS',''),GetStatus(this.id)">
+                            <div class=" box_posetion_reletive" id="pills-Past-tab" type="button" role="tab" style="width: 105px;">
+                                <div class="box_register py-1 px-2"><i class="bi bi-clipboard-minus"></i></div>
+                                <div class="bg-white p-2 box_rounded" style="height: 105px;">
+                                    <p class="boxes_font mb-1 mt-3 ">Past Seasons</p>
+                                    <h3 class="mb-1">{{PAS}}</h3>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- ///////////////////////////////////////////////////////////// -->
+                <div class="tab-content" id="pills-tabContent">
+                    <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+                        aria-labelledby="pills-home-tab" tabindex="0">
+                        <div class="container-fluid">
+                            <div class="row mt-4 mb-2">
+                                <div class="col-lg-6 col-md-8">
+                                    <div>
+                                        <h5 id="status" class="fs_26">New – Not Yet Submitted</h5>
+                                        <p class="mb-0">Almost there! Be sure to Submit these for Approval so they will
+                                            show in Camp Care Concierge searches!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row w-25">
+                                <div class="main">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Search by title season or format"
+                                            id="search_keyword">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-secondary" type="button" id="search" onclick="ListCamps('',document.getElementById('search_keyword').value)">
+                                                <i class="fa fa-search"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>                                
+                                <script>
+                                    function GetStatus(id) {
+                                        document.getElementById("status").innerHTML = document.getElementById(id).querySelector('p:first-child').innerHTML.replace('<br>','')
+                                    }
+                                </script>
+                            </div>
+                            <div class="table-responsive table-borderless mt-4">
+                                <table class="table">
+                                    <thead class="table_header_color text-light">
+                                        <tr class="">
+                                            <th class=" fw-normal py-3 px-3 white_space">Camp Title</th>
+                                            <th class=" fw-normal py-3 px-3 white_space">Organization</th>
+                                            <th class=" fw-normal py-3 px-3 white_space">Season</th>
+                                            <th class=" fw-normal py-3 px-3 white_space">Time</th>
+                                            <th class=" fw-normal py-3 px-3 white_space">Status</th>
+                                            <th class=" fw-normal py-3 px-3 white_space">Details</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="" id="Camps-body"></tbody>
+                                </table>
+                            </div>
+                            <a href="#" class="orng-txt d-block text-end pe-5">See all</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white pt-1 w-100 justify-content-center d-flex">
+        <p class="mb-0 fs_14 fs_10px">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+    </div>
+    </section>
+
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="{% static 'provider/js/main.js' %}"></script>
+    <script>
+        let status
+        let url
+        function ListCamps(status1,camp) {
+            if(!status1){
+            status1=status
+            }
+            else{
+                status = status1
+            }
+            if (camp){
+            url = `/api/Camps/?status=${status1}&camp=${camp}`
+            }
+            else{
+            url = `/api/Camps/?status=${status1}`
+            }
+            fetch(url).then(response => {
+                let body = document.getElementById("Camps-body");
+                response.json().then((data) => {
+                    if (response.status == 200) {
+                        body.replaceChildren()
+                        for (let camp of data.results) {
+                            body.insertAdjacentHTML("beforeend", `
+                            <tr class="border-cus">
+                                <td class="white_space align-middle">${camp.title}</td>
+                                <td class="white_space align-middle">
+                                <div>
+                                    <a href="/provider/OrganizationDetail/" class="text_name">${camp.creator.organization.name}</a>
+                                </div>
+                                </td>
+                                <td class="white_space align-middle">${camp.season}</td>
+                                <td class="white_space align-middle">${camp.activity}</td>
+                                <td class="white_space text-center align-middle">
+                                <div>
+                                    <p class="m-0 text_name ">${camp.status}</p>
+                                </div>
+                                </td>
+                                <td class="white_space text-center align-middle">
+                                <a href="/provider/CampDetail/${camp.id}/"
+                                    class="orng-bg px-3 text-decoration-none px-4 py-2 rounded-3 text-light d-inline-block text-center">See
+                                    Details</a>
+                                </td>
+                            </tr>
+                            `)
+                        }
+                    }
+                    else {
+                        console.log("Bad Request");
+                    }
+                });
+            });
+        }
+        ListCamps("SAV",'')
+    </script>
+    </body>
+
+    </html>

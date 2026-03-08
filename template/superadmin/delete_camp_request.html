@@ -1,0 +1,300 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete camp request</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://kit.fontawesome.com/088d3f36f9.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'superadmin/css/style.css' %}">
+</head>
+
+<body class="grey-light">
+    <!-- ===============main-temp================= -->
+        <section class="main-tem">
+            {% include 'superadmin/sidebar.html' %}
+            <!-- -----------------------
+                   main-content
+            ------------------------ -->
+            <div class="right-content p-0 main" style="background-color: #F3F1EF;">
+               <div>
+                <div class="nav_border py-3  ps-md-0 ps-4 d-flex gap-3">
+                    <button type="button" class="d-md-block d-none btn ms-3" style="border: 1px solid white;"><i class="bi bi-chevron-left"></i></button>
+                    <i class="fas fa-bars togg-btn  text-dark position-relative me-2 my-auto"></i>
+                    <div class="d-flex justify-content-center" style="width: 82%;">
+                        <div class="bg-secondary rounded-3 header_box"><i class="bi bi-bank2 text-white"></i></div>
+                        <h5 class="my-auto ms-2">Delete Camp Requests</h5>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center  m-3 gx-2">
+                    <div class="row">
+                        <div class="col-xl-9 col-sm-5 col-6">
+                            <div class="d-flex align-items-center border-search rounded-3 px-3">
+                              <i class="bi bi-search des-cl"></i>
+                              <input type="search" class="form-control border-0 shadow-none grey-light" placeholder="Search for camp">
+                            </div>
+                          </div>
+                          <div class="col-1">
+                            <i class="bi bi-search text-white pri-btn btn rounded-3 border"></i>
+                          </div>
+                    </div>
+                    <div class="mt-sm-0 mt-4 d-block ms-sm-2 ms-xl-0">
+                      <select class="form-select shadow-none" aria-label="Default select example">
+                        <option selected>Camps Care-Current Seasons Active</option>
+                        <option value="1">Camps Care-Current Seasons Active 1</option>
+                        <option value="2">Camps Care-Current Seasons Active 2</option>
+                        <option value="3">Camps Care-Current Seasons Active 3</option>
+                      </select>
+                    </div>
+                  </div>
+                    <div class="fix_div3 mt-4 me-2">
+                        <div class="row bg-white rounded-3 shadow mx-4 my-3 p-3">
+                            <div class="col-xl-2 my-auto">
+                                <div>
+                                    <div class="mx-auto mx-xl-0" style="height: 9rem; width: 9rem;">
+                                        <img src="{% static 'superadmin/img/map_img_1.png' %}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-5">
+                                <div class="">
+                                    <div>
+                                        <div class="d-md-flex justify-content-between mt-xl-0 mt-3">
+                                            <p class="text-success mb-0 fs_14">Approved</p>
+                                        </div>
+                                        <h5 class="">Camp Title Here</h5>
+                                        <p class="fs_14 in_border">In publishing and graphic design, Lorem ipsum is a placeholder text commonly
+                                            used to demonstrate
+                                            <span id="dots">.</span><span class="more-dot">holder text commonly used to demonstrate the visual
+                                                form of a document or a</span><button
+                                                class="read-more des-cl border-0 bg-transparent">more</button>
+                                        </p>
+                                        <div class="d-sm-flex gap-1">
+                                            <p class="mb-0 fs_12"><i class="bi bi-geo-alt-fill me-1"></i>Camp location will come here</p>
+                                            <span class="fw_500 fs_12">season :</span><span class="text-danger fs_12">Summer</span>
+                                            <span class="fw_500 fs_12">Time :</span><span class="text-danger fs_12">Full day</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3">
+                                <div>
+                                    <div class="col-xl-8 col-md-4 mt-xl-0 mt-2 ms-auto">
+                                        <select class="form-select border border-2 border-danger shadow-none" name="" id="">
+                                            <option value="">Action</option>
+                                            <option value="">Action 1</option>
+                                            <option value="">Action 2</option>
+                                            <option value="">Action 3</option>
+                                        </select>
+                                    </div>
+                                    <div class="reason_border fs_12 p-2 mt-3">
+                                        <p class="fs_14 mb-0 text-danger">Reason</p>
+                                        <p class="mb-0">Reason by the organization will come here. If they want to delete the camp or not?</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 mt-xl-0 mt-2 pe-2">
+                                <div class="outer-div d-xl-block justify-content-between d-flex ">
+                                    <div class="text-end pb-xl-5 first-div">
+                                        <button class="py-1 px-2 btn_session"><i class="bi bi-pencil-fill"></i></button>
+                                    </div>
+                                    <div class=" text-end mt-xl-4 second-div my-auto">
+                                        <a href="current_session_active.html" class="fs_14 text-danger">See Sessions</a>
+                                        <a href="current-season-active-new-activity.html"><button class="py-1 px-3 btn_details">Details</button></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row bg-white rounded-3 shadow mx-4 my-3 p-3">
+                            <div class="col-xl-2 my-auto">
+                                <div>
+                                    <div class="mx-auto mx-xl-0" style="height: 9rem; width: 9rem;">
+                                        <img src="{% static 'superadmin/img/map_img_1.png' %}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-5">
+                                <div class="">
+                                    <div>
+                                        <div class="d-md-flex justify-content-between mt-xl-0 mt-3">
+                                            <p class="text-success mb-0 fs_14">Approved</p>
+                                        </div>
+                                        <h5 class="">Camp Title Here</h5>
+                                        <p class="fs_14 in_border">In publishing and graphic design, Lorem ipsum is a placeholder text commonly
+                                            used to demonstrate
+                                            <span id="dots">.</span><span class="more-dot">holder text commonly used to demonstrate the visual
+                                                form of a document or a</span><button
+                                                class="read-more des-cl border-0 bg-transparent">more</button>
+                                        </p>
+                                        <div class="d-sm-flex gap-1">
+                                            <p class="mb-0 fs_12"><i class="bi bi-geo-alt-fill me-1"></i>Camp location will come here</p>
+                                            <span class="fw_500 fs_12">season :</span><span class="text-danger fs_12">Summer</span>
+                                            <span class="fw_500 fs_12">Time :</span><span class="text-danger fs_12">Full day</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3">
+                                <div>
+                                    <div class="col-xl-8 col-md-4 mt-xl-0 mt-2 ms-auto">
+                                        <select class="form-select border border-2 border-danger shadow-none" name="" id="">
+                                            <option value="">Action</option>
+                                            <option value="">Action 1</option>
+                                            <option value="">Action 2</option>
+                                            <option value="">Action 3</option>
+                                        </select>
+                                    </div>
+                                    <div class="reason_border fs_12 p-2 mt-3">
+                                        <p class="fs_14 mb-0 text-danger">Reason</p>
+                                        <p class="mb-0">Reason by the organization will come here. If they want to delete the camp or not?</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 mt-xl-0 mt-2 pe-2">
+                                <div class="outer-div d-xl-block justify-content-between d-flex ">
+                                    <div class="text-end pb-xl-5 first-div">
+                                        <button class="py-1 px-2 btn_session"><i class="bi bi-pencil-fill"></i></button>
+                                    </div>
+                                    <div class=" text-end mt-xl-4 second-div my-auto">
+                                        <a href="current_session_active.html" class="fs_14 text-danger">See Sessions</a>
+                                        <a href="current-season-active-new-activity.html"><button class="py-1 px-3 btn_details">Details</button></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row bg-white rounded-3 shadow mx-4 my-3 p-3">
+                            <div class="col-xl-2 my-auto">
+                                <div>
+                                    <div class="mx-auto mx-xl-0" style="height: 9rem; width: 9rem;">
+                                        <img src="{% static 'superadmin/img/map_img_1.png' %}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-5">
+                                <div class="">
+                                    <div>
+                                        <div class="d-md-flex justify-content-between mt-xl-0 mt-3">
+                                            <p class="text-success mb-0 fs_14">Approved</p>
+                                        </div>
+                                        <h5 class="">Camp Title Here</h5>
+                                        <p class="fs_14 in_border">In publishing and graphic design, Lorem ipsum is a placeholder text commonly
+                                            used to demonstrate
+                                            <span id="dots">.</span><span class="more-dot">holder text commonly used to demonstrate the visual
+                                                form of a document or a</span><button
+                                                class="read-more des-cl border-0 bg-transparent">more</button>
+                                        </p>
+                                        <div class="d-sm-flex gap-1">
+                                            <p class="mb-0 fs_12"><i class="bi bi-geo-alt-fill me-1"></i>Camp location will come here</p>
+                                            <span class="fw_500 fs_12">season :</span><span class="text-danger fs_12">Summer</span>
+                                            <span class="fw_500 fs_12">Time :</span><span class="text-danger fs_12">Full day</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3">
+                                <div>
+                                    <div class="col-xl-8 col-md-4 mt-xl-0 mt-2 ms-auto">
+                                        <select class="form-select border border-2 border-danger shadow-none" name="" id="">
+                                            <option value="">Action</option>
+                                            <option value="">Action 1</option>
+                                            <option value="">Action 2</option>
+                                            <option value="">Action 3</option>
+                                        </select>
+                                    </div>
+                                    <div class="reason_border fs_12 p-2 mt-3">
+                                        <p class="fs_14 mb-0 text-danger">Reason</p>
+                                        <p class="mb-0">Reason by the organization will come here. If they want to delete the camp or not?</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 mt-xl-0 mt-2 pe-2">
+                                <div class="outer-div d-xl-block justify-content-between d-flex ">
+                                    <div class="text-end pb-xl-5 first-div">
+                                        <button class="py-1 px-2 btn_session"><i class="bi bi-pencil-fill"></i></button>
+                                    </div>
+                                    <div class=" text-end mt-xl-4 second-div my-auto">
+                                        <a href="current_session_active.html" class="fs_14 text-danger">See Sessions</a>
+                                        <a href="current-season-active-new-activity.html"><button class="py-1 px-3 btn_details">Details</button></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row bg-white rounded-3 shadow mx-4 my-3 p-3">
+                            <div class="col-xl-2 my-auto">
+                                <div>
+                                    <div class="mx-auto mx-xl-0" style="height: 9rem; width: 9rem;">
+                                        <img src="{% static 'superadmin/img/map_img_1.png' %}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-5">
+                                <div class="">
+                                    <div>
+                                        <div class="d-md-flex justify-content-between mt-xl-0 mt-3">
+                                            <p class="text-success mb-0 fs_14">Approved</p>
+                                        </div>
+                                        <h5 class="">Camp Title Here</h5>
+                                        <p class="fs_14 in_border">In publishing and graphic design, Lorem ipsum is a placeholder text commonly
+                                            used to demonstrate
+                                            <span id="dots">.</span><span class="more-dot">holder text commonly used to demonstrate the visual
+                                                form of a document or a</span><button
+                                                class="read-more des-cl border-0 bg-transparent">more</button>
+                                        </p>
+                                        <div class="d-sm-flex gap-1">
+                                            <p class="mb-0 fs_12"><i class="bi bi-geo-alt-fill me-1"></i>Camp location will come here</p>
+                                            <span class="fw_500 fs_12">season :</span><span class="text-danger fs_12">Summer</span>
+                                            <span class="fw_500 fs_12">Time :</span><span class="text-danger fs_12">Full day</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3">
+                                <div>
+                                    <div class="col-xl-8 col-md-4 mt-xl-0 mt-2 ms-auto">
+                                        <select class="form-select border border-2 border-danger shadow-none" name="" id="">
+                                            <option value="">Action</option>
+                                            <option value="">Action 1</option>
+                                            <option value="">Action 2</option>
+                                            <option value="">Action 3</option>
+                                        </select>
+                                    </div>
+                                    <div class="reason_border fs_12 p-2 mt-3">
+                                        <p class="fs_14 mb-0 text-danger">Reason</p>
+                                        <p class="mb-0">Reason by the organization will come here. If they want to delete the camp or not?</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 mt-xl-0 mt-2 pe-2">
+                                <div class="outer-div d-xl-block justify-content-between d-flex ">
+                                    <div class="text-end pb-xl-5 first-div">
+                                        <button class="py-1 px-2 btn_session"><i class="bi bi-pencil-fill"></i></button>
+                                    </div>
+                                    <div class=" text-end mt-xl-4 second-div my-auto">
+                                        <a href="current_session_active.html" class="fs_14 text-danger">See Sessions</a>
+                                        <a href="current-season-active-new-activity.html"><button class="py-1 px-3 btn_details">Details</button></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+               </div>
+               <div class="bg-white pt-1 w-100 justify-content-center d-flex mt-auto">
+                <p class="mb-0 fs_14 FS_10px">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+            </div>
+            </div>
+        </section>
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="{% static 'superadmin/js/main.js' %}"></script>
+</body>
+
+</html>

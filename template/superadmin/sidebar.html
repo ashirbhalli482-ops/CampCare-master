@@ -1,0 +1,60 @@
+{% load static %}
+<!-- -----------------------
+                side-bar
+            ------------------------ -->
+<div class="sidebar p-0 px-3">
+    <div class="h-100">
+        <!-- ------------------logo--------------------- -->
+        <div class="logo d-flex justify-content-between align-items-center  px-3 py-2 ">
+            <div class="pe-3" class="my-logo">
+                <img src="{% static 'superadmin/img/logo.png' %}" alt="" class="w-100">
+            </div>
+            <div class="close-icon">
+                <i class="fas fa-times fs-3 text-light cross-icon"></i>
+            </div>
+        </div>
+        <div class="border-bottom text-center">
+            <a href="/superadmin/" class="mt-2 text-light fs-4 poor-richard text-decoration-none">Admin</a>
+        </div>
+
+        <div class="side-nav d-flex flex-column justify-content-center">
+            <!-- -----nav-links---- -->
+            <ul class="list-unstyled ">
+                <li><a href="/superadmin/"
+                        class=" mt-2 py-2 px-2 d-block rounded-3 grey-light text-decoration-none text-secondary "><i
+                            class="bi bi-journal-text"></i> Dashboard</a></li>
+                <li><a href="/superadmin/approve-user-linkage/" class=" mt-2 py-2 px-2 d-block rounded-3 grey2 list-cl text-decoration-none"><i
+                            class="bi bi-people-fill"></i> Admin action required</a></li>
+                <!-- <li><a href="approve-new-organization.html" class=" py-2  li-square position-relative d-block ms-3  list-cl text-decoration-none">Approve New Organizations</a></li> -->
+                <li><a href="/superadmin/approve-user-linkage/"
+                        class=" py-2  li-square position-relative d-block ms-3  list-cl text-decoration-none">Approve
+                        User/Org Linkage</a></li>
+                <li><a href="/superadmin/approve-camps/"
+                        class=" py-2  li-square position-relative d-block ms-3  list-cl text-decoration-none">Approve
+                        Camps</a></li>
+                <!-- <li><a href="delete_camp_request/" class=" py-2  li-square position-relative d-block ms-3  list-cl text-decoration-none">Delete Camp Requests</a></li> -->
+                <li><a href="/superadmin/user/" class=" mt-2 py-2 px-2 d-block rounded-3 grey2 list-cl text-decoration-none"><i
+                            class="bi bi-people-fill"></i> Data</a></li>
+                <li><a href="/superadmin/user/"
+                        class=" py-2  li-square position-relative d-block ms-3  list-cl text-decoration-none">Users</a>
+                </li>
+                <li><a href="{% url 'superadmin:organizations' method='list' %}"
+                        class=" py-2  li-square position-relative d-block ms-3  list-cl text-decoration-none">Organizations</a>
+                </li>
+                <li><a href="{% url 'superadmin:camps' method='list' %}"
+                        class=" py-2  li-square position-relative d-block ms-3  list-cl text-decoration-none">Camps/Care</a></li>
+                <li><a href="/superadmin/tags/" class=" mt-2 py-2 px-2 d-block rounded-3 grey2 list-cl text-decoration-none"><i
+                            class="bi bi-people-fill"></i> Manage Website data</a></li>
+                <li><a href="/superadmin/tags/"
+                        class=" py-2  li-square position-relative d-block ms-3  list-cl text-decoration-none">Tags</a>
+                </li>
+                <!-- <li><a href="season/" class=" py-2  li-square position-relative d-block ms-3  list-cl text-decoration-none">Seasons</a></li> -->
+                <!-- <li><a href="marketing-text/" class=" py-2  li-square position-relative d-block ms-3  list-cl text-decoration-none">Marketing text</a></li> -->
+                <!-- <li><a href="images/" class=" py-2  li-square position-relative d-block ms-3  list-cl text-decoration-none">Images?</a></li> -->
+                <li><a href="/superadmin/review/"
+                        class=" py-2  li-square position-relative d-block ms-3  list-cl text-decoration-none">Parent
+                        Reviews</a></li>
+            </ul>
+        </div>
+    </div>
+</div>

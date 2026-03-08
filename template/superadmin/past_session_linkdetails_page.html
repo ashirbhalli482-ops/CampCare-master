@@ -1,0 +1,232 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Activity/Camp detail</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://kit.fontawesome.com/088d3f36f9.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'superadmin/css/style.css' %}">
+</head>
+
+<body class="grey-light">
+    <!-- ===============main-temp================= -->
+        <section class="main-tem">
+            {% include 'superadmin/sidebar.html' %}
+            <!-- -----------------------
+                   main-content
+            ------------------------ -->
+            <div class="right-content d-flex flex-column">
+                <div>
+                    <div class="nav_border py-2  ps-md-0 ps-4 d-flex gap-1 d-flex ">
+                        <div class="d-flex align-items-center">
+                            <a href="./camp-past-season.html" class="ps-sm-3 pe-2 text-decoration-none text-secondary d-md-block d-none"><i class="bi bi-chevron-left text-secondary font_123 border border-white p-2 rounded-3 me-2"></i></a>
+                            <i class="fas fa-bars togg-btn  text-dark position-relative me-sm-2 me-1 my-auto"></i>
+                        </div>
+                        <div class="d-flex flex-sm-row flex-column justify-content-sm-center" style="width: 82%;">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-secondary rounded-3 header_box"><i class="bi bi-bank2 text-white"></i></div>
+                                <h5 class="my-auto ms-2 font_123 text-secondary">New Activity/Camp Details</h5>
+                            </div>
+                            <div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container-fluid mt-4">
+                        <a href="./camp-past-season.html" class="ps-sm-3 pe-2 text-decoration-none text-secondary d-md-none"><i class="bi bi-chevron-left text-secondary font_123 border border-dark p-2 rounded-3 me-2"></i></a>
+                        <div class="row px-4">
+                            <div class="d-flex py-3 px-2 flex-wrap align-items-center justify-content-between">
+                            <div class="d-flex align-items-center my-2">
+                                <h1 class="fs-3 mb-0 px-0 me-2 poor-richard">Camp Detail</h1>
+                            </div>
+                            <div>
+                                <a href="./pasr_session_linksession_page.html" class="text-decoration-none orng-bg border-danger text-light px-3  rounded-3" style="padding: 12px 0 12px 0;">Sessions</a>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row px-4">
+                            <div class="col-lg-7">
+                                <div>
+                                    <div class="d-flex justify-content-between flex-lg-row flex-column align-items-lg-center">
+                                        <div>
+                                            <h4 class="mb-0 map_color">Availability</h4>
+                                            <p class="ms-2 fs_16">Yes</p>
+                                        </div>
+                                        <div>
+                                            <div class="d-flex">
+                                                <input type="checkbox" name="" id="c_check" class="shadow-none form-check-input">
+                                                <label for="c_check" class="ms-2">Designed as a featured camp</label>
+                                            </div>
+                                            <div>
+                                                <button class="orng-bg text-white border-0 px-5 py-2 rounded-3 mt-2">Save</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <h4 class="mb-0 map_color">Camp Title</h4>
+                                        <p class="ms-2 fs_16">Lego League Competition Training Camp</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color">Location </h4>
+                                        <p class="ms-2 fs_16"><i class="bi bi-geo-alt-fill"></i> 3777 Stevens Creek Blvd, Suite 310 located in Central computers Building, Santa Clara, CA 95051</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color">Season:</h4>
+                                        <p class="ms-2 fs_16"> Summer 2023 </p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color">Format:</h4>
+                                        <p class="ms-2 fs_16">Evening</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color">Age:</h4>
+                                        <p class="ms-2 fs_16"><span>From: 7</span> <span>To: 9</span>  </p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color">Activity Type</h4>
+                                        <p class="ms-2 fs_16">Activity Type</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color"> Area of Interest</h4>
+                                        <p class="ms-2 fs_16"> Area of Interest</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color"> Tags</h4>
+                                        <p class="ms-2 d-flex gap-3 fs_16"> <span>1.  Tag name</span> <span>2.  Tag name</span> <span>3.  Tag name</span> <span>4.  Tag name</span></p>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-lg-5">
+                                <div>
+                                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d53855.95640164317!2d74.52217054999998!3d32.47276465!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2s!4v1678944439428!5m2!1sen!2s" width="100%" height="500px" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row px-4">
+                            <div class="col-lg-10">
+                                <div>
+                                    <div>
+                                        <h4 class="mb-0 map_color">Overview</h4>
+                                        <p class="mb-0"> Student-Teacher Ratio</p>
+                                        <p class="fs_16"> Light Soccer Camp is founded and coached by David and Fernando Light who are
+                                            professional coaches that have developed players in the bay area over the last 10 years.
+                                            We offer the best technical soccer training in the area, and the focus is for players to
+                                            develop a love and passion for the game.  We offer a 6-1 Coach to player ratio in order to
+                                            ensure each player is receiving individual attention and coaching.</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color">Overview</h4>
+                                        <p class="fs_16"> The camp mission is to create confident, creative, and passionate
+                                            players.  We aspire for players to develop their skills while having fun and
+                                            exploring/cultivating their talents in a safe and positive environment.</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color">Core Values:</h4>
+                                        <p class="mb-0">Compassion</p>
+                                        <p class="mb-0">Respect</p>
+                                        <p class="mb-0">Technique</p>
+                                        <p class="mb-0">Enjoyment</p>
+                                        <p class="mb-0">Teamwork</p>
+                                        <p>Positivity</p>
+                                        <p class="fs_16"> We want players to have fun, improve their soccer skills in all areas,
+                                            and experiment with different types of moves and skills.  We aspire for players to
+                                            leave the field after each day learning something new, and becoming a better player,
+                                            person, and teammate.
+                                        </p>
+                                        <p>Thank you so much and we hope to see you soon,</p>
+                                        <p>Coach David & Coach Fernando</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color">Itinerary </h4>
+                                        <p class="mb-0" style="font-weight: 500;"> 9:30 - 10:30 AM - Technique and Ball Control</p>
+                                        <p class="fs_16"> Each Theme will be incorporated for players, and the focus will be on
+                                            ball control and technical work.  During this hour players will receive many touches
+                                            on the ball, and the goal is to improve technical skill of each individual player.
+                                            Different concepts within each theme will be introduced depending on the age and skill
+                                            level of each player.</p>
+                                        <p class="mb-0"style="font-weight: 500;"> 10:30 - 11:00 AM - Small sided Games</p>
+                                        <p class="fs_16"> During this time players will incorporate what they learned at the
+                                            individual level, and integrate it during small-sided games.  These games include
+                                            2v2 or 3v3 variations, which are fast paced with many transitions.  These games
+                                            are also directional and will use full size goals so players can be prepared to
+                                            score/defend during real competitive matches.</p>
+                                        <p class="mb-0"style="font-weight: 500;"> 11:00 - 11:20 AM - Snack Break!</p>
+                                        <p class="fs_16"> Players will take a 20 minute snack break to rest and recharge for the
+                                            second half of camp.  </p>
+                                        <p class="mb-0"style="font-weight: 500;"> ​11:20 - 11:45 AM - Refresher/Re-engage</p>
+                                        <p class="fs_16"> A refresher game will be introduced to remind players of the concepts
+                                            as well to prepare them for the full sided games later in camp.  During this time
+                                            players will re-engage and play a fun game to get ready for the full sided games.</p>
+                                        <p class="mb-0"style="font-weight: 500;"> ​​11:45 - 12:30 pm - Tournament/Full Sided Games</p>
+                                        <p class="fs_16"> During this time players will play in 3v3 to 9v9 tournament style
+                                            games.  During tournament, there will be 4 teams each led by a coach, and top seed
+                                            plays in the championship games.  These tournaments are very fun and competitive,
+                                            and allows players to integrate the skills learned in previous exercises into real
+                                            competitive matches. </p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color"> Prerequisites</h4>
+                                        <p class="ms-2 fs_16"> Scratch coding skills helps.</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color"> What to Bring</h4>
+                                        <p class="ms-2 fs_16"> Snack, Lunch, and water bottle (Refill provided!).</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0 map_color"> Cancellation Policy</h4>
+                                        <p class="ms-2 fs_16"> 80% refund up to 2 weeks before session start date. No refunds after that.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h4 class="mb-3 map_color mx-4">Images </h4>
+                        <div class="row">
+                            <div class="col-xl-2 col-lg-3 col-sm-4 col-6 text-center mt-3">
+                                <img src="{% static 'superadmin/img/map_img_1.png' %}" class="img-fluid" alt="">
+                            </div>
+                           <div class="col-xl-2 col-lg-3 col-sm-4 col-6 text-center mt-3">
+                            <img src="{% static 'superadmin/img/map_img_2.png' %}" class="img-fluid" alt="">
+                           </div>
+                           <div class="col-xl-2 col-lg-3 col-sm-4 col-6 text-center mt-3">
+                            <img src="{% static 'superadmin/img/map_img_3.png' %}" class="img-fluid" alt="">
+                           </div>
+                            <div class="col-xl-2 col-lg-3 col-sm-4 col-6 text-center mt-3">
+                                <img src="{% static 'superadmin/img/map_img_4.png' %}" class="img-fluid" alt="">
+                            </div>
+                           <div class="col-xl-2 col-lg-3 col-sm-4 col-6 text-center mt-3">
+                            <img src="{% static 'superadmin/img/map_img_1.png' %}" class="img-fluid" alt="">
+                           </div>
+                            <div class="col-xl-2 col-lg-3 col-sm-4 col-6 text-center mt-3">
+                                <img src="{% static 'superadmin/img/map_img_2.png' %}" class="img-fluid" alt="">
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-sm-4 col-6 text-center mt-3">
+                                <img src="{% static 'superadmin/img/map_img_3.png' %}" class="img-fluid" alt="">
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-sm-4 col-6 text-center mt-3">
+                                <img src="{% static 'superadmin/img/map_img_4.png' %}" class="img-fluid" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white pt-1 w-100 justify-content-center d-flex mt-auto">
+                    <p class="mb-0 FS_10px text-center">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+                </div>
+            </div>
+        </section>
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="{% static 'superadmin/js/main.js' %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,371 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Current Seasons active</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/088d3f36f9.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'superadmin/css/style.css' %}">
+</head>
+
+<body class="grey-light">
+    <!-- ===============main-temp================= -->
+    <section class="main-tem">
+        {% include 'superadmin/sidebar.html' %}
+        <!-- -----------------------
+                   main-content
+            ------------------------ -->
+        <style>
+            #loading {
+                width: 100%;
+                height: 100%;
+                top: 0px;
+                left: 0px;
+                position: fixed;
+                display: none;
+                opacity: 0.7;
+                background-color: #fff;
+                z-index: 99;
+                text-align: center;
+            }
+
+            #loading-image {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 100;
+                display: flex;
+                flex-direction: column;
+                justify-content: start;
+                align-items: center;
+            }
+
+            .loader {
+                display: inline-block;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                border: 3px solid #ccc;
+                border-top-color: #333;
+                animation: spin 1s ease-in-out infinite;
+            }
+
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .LiDisable {
+                pointer-events: none;
+            }
+
+            .LiDisable:first-child {
+                color: #dee2e6;
+            }
+        </style>
+        <div class="right-content p-0 main ">
+            <div class="nav_border py-3 justify-content-between ps-md-0 ps-sm-4 ps-2 d-flex gap-3">
+                <div class="d-lg-block d-none">
+
+                </div>
+                <!-- <button type="button" class="d-md-block d-none btn ms-3" style="border: 1px solid white;"><i class="bi bi-chevron-left"></i></button> -->
+                <div class="d-flex text-center">
+                    <i class="fas fa-bars togg-btn text-dark position-relative me-2 ms-lg-0 ms-md-3 my-auto"></i>
+                    <div class="ms-sm-4  bg-secondary rounded-3 text-cenyet header_box"><i
+                            class="bi bi-bank2 text-white"></i>
+                    </div>
+                    <h5 class="my-auto ms-2 header_Color fs_15px">Camp/Care</h5>
+                </div>
+                <div class="my-auto pe-3"></div>
+            </div>
+            <div class="container-fluid mt-2">
+                <!-- <div class="row my-2 px-4">
+                                    <div class="col-lg-3 col-md-5 mb-md-0 mb-2 my-auto input-icons">
+                                        <div class="d-flex align-items-center border-search rounded-3 bg-white">
+                                            <i class="bi bi-search des-cl my-auto ps-2"></i>
+                                            <input type="search" class="form-control border-0 shadow-none ps-4 bg input_height" placeholder="search for activity">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-5 mb-md-0 mb-3 my-auto input-icons">
+                                        <div class="d-flex align-items-center border-search rounded-3 bg-white">
+                                            <i class="bi bi-geo-alt-fill des-cl my-auto ps-2"></i>
+                                            <input type="search" class="form-control border-0 shadow-none ps-4 input_height" placeholder="location/ Zip code">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-1 text-center">
+                                        <button class="d-grid text-decoration-none rounded-3 pri-btn border-0 text-white py-1 px-2 fs-5 input_height wd_50p"> <span class="d-flex  justify-content-center gap-2"><i class="bi bi-search my-auto"></i><span class="d-sm-none d-block my-auto">Search</span></span></button>
+                                    </div>
+                                </div> -->
+                <div class="row px-4">
+                    <div class="d-flex gap-2 justify-content-between" style="width: 70%; overflow-x: auto;">
+                        <div class="main">
+                            <div class="input-group">
+                                <input type="text" class="form-control"
+                                    placeholder="Search by title tags or season or format" id="search_keyword">
+                                <div class="input-group-append">
+                                    <button class="btn btn-secondary" type="button" id="search">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <script>
+                            let search
+                            async function SearchKeyword() {
+                                search = document.getElementById("search_keyword").value
+                                BuildURL()
+                            }
+                            document.getElementById("search").addEventListener("click", async () => {
+                                SearchKeyword()
+                            })
+                            document.getElementById("search_keyword").addEventListener("keypress", async function (event) {
+                                if (event.keyCode === 13) {
+                                    SearchKeyword()
+                                }
+                            });
+                        </script>
+                        <div class="d-flex">
+                            <select name="" class="form-control" id="campstatus">
+                                <option value="APP">Current Season Active</option>
+                                <option value="HID">Current Season Hidden</option>
+                                <option value="PAS">Past Season</option>
+                            </select>
+                            <!-- <div class="input-group-append">
+                                <button class="btn btn-secondary" type="button" id="searchstatus">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div> -->
+                        </div>
+                        <script>
+                            let status
+                            document.getElementById("campstatus").addEventListener("change", async () => {
+                                status = document.getElementById("campstatus").value
+                                BuildURL()
+                            })
+                        </script>
+                        <div>
+                            <div class="main">
+                                <div class="input-group">
+                                    <input type="date" class="form-control"
+                                        placeholder="Search by title tags or season or format" id="search_date">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-secondary" type="button" id="searchdate">
+                                            <i class="fa fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <script>
+                                let date
+                                async function Searchdate() {
+                                    date = document.getElementById("search_date").value
+                                    BuildURL()
+                                }
+                                document.getElementById("searchdate").addEventListener("click", async () => {
+                                    Searchdate()
+                                })
+                                document.getElementById("search_date").addEventListener("keypress", async function (event) {
+                                    if (event.keyCode === 13) {
+                                        Searchdate()
+                                    }
+                                });
+                            </script>
+
+                        </div>
+
+                        <!-- --------swich button js end------------------>
+                    </div>
+
+                </div>
+            </div>
+            <div class="fix_div right_sidebar_scroll" style="height: 64vh; overflow-y: scroll;" id="campdata">
+            </div>
+
+            <div class="row" style="--bs-gutter-x: 0;">
+                <div class="col-lg-12 pb-3">
+                    <nav aria-label="Page navigation example">
+                        <ul class="pagination job-pagination mb-0 justify-content-center">
+                            <li class="page-item" id="previous-button">
+                                <a class="page-link" href="javascript:void(0)" tabindex="-1">
+                                    <i class="mdi mdi-chevron-double-left fs-15"></i>
+                                </a>
+                            </li>
+                            <li class="page-item active" id="current-page"><a class="page-link" id="page-number"
+                                    href="javascript:void(0)">1</a></li>
+                            <li class="page-item" id="next-button">
+                                <a class="page-link" href="javascript:void(0)">
+                                    <i class="mdi mdi-chevron-double-right fs-15"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div><!--end col-->
+            </div>
+            <script>
+                document.getElementById("previous-button").addEventListener("click", async () => {
+                    newUrl = previous
+                    getdata()
+                })
+                document.getElementById("next-button").addEventListener("click", async () => {
+                    newUrl = next
+                    getdata()
+                })
+            </script>
+        </div>
+
+        <script>
+            let newUrl
+            let next, previous
+            let row = document.getElementById("campdata")
+            async function BuildURL() {
+                const urlParams = new URLSearchParams();
+                if (search)
+                    urlParams.append('camp', search);
+                if (status)
+                    urlParams.append('status', status);
+                if (date)
+                    urlParams.append('created_at', date);
+                newUrl = `/api/Camps/?` + urlParams.toString()
+                getdata()
+            }
+            newUrl = `/api/Camps/?status=APP`
+            async function getdata() {
+                row.innerHTML = `
+                        <div class="text-center mt-3">
+                        <span class="loader"></span>
+                    </div>`;
+                const response = await fetch(newUrl);
+                var data = await response.json();
+                data.previous ? document.getElementById("previous-button").classList.remove("LiDisable") : document.getElementById("previous-button").classList.add("LiDisable")
+                data.next ? document.getElementById("next-button").classList.remove("LiDisable") : document.getElementById("next-button").classList.add("LiDisable")
+                document.getElementById('page-number').innerHTML = data.page;
+                next = data.next
+                previous = data.previous
+                row.innerHTML = ` `;
+                for (let index = 0; index < data.results.length; index++) {
+                    const element = data.results[index];
+                    var iframe = element.location;
+                    const srcRegex = /src="([^"]+)"/;
+                    const match = srcRegex.exec(iframe);
+                    const src = match ? match[1] : null;
+                    let locationName = ""
+                    if (src)
+                        locationName = decodeURIComponent(src.split("!2s")[1].split('!')[0]).replace("+", " ");
+                    row.innerHTML += `
+                                        <div class="row bg-white rounded-3 shadow mx-4 my-3 p-3">
+                                    <div class="col-xl-2 bg_photo">
+                                        <div>
+                                            <div class="text-xl-start text-center">
+                                                <img src="${element.image}" class="img-fluid mt-xl-4" alt="">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-7">
+                                        <div class="">
+                                            <div>
+                                                <div class="d-md-flex justify-content-between mt-xl-0 mt-3">
+                                                    <p class="text-danger mb-0 fs_14">${element.status}</p>
+                                                 
+                                                    <div>
+                                                    
+                                                    <!-- --------swich button js start------------------>
+                                                    </div>
+                                                    <!-- --------swich button js end------------------>
+                                                </div>
+                                                <h5 class="fw-bold">${element.title}</h5>
+                                                <p class="fs_14 in_border">${element.description}</p>
+                                                <div class="d-lg-flex gap-3">
+                                                    <p class="mb-0 fs_14 white_space"><i class="bi bi-geo-alt-fill me-1 des-cl"></i>${locationName}</p>
+                                                    <span class="fw-bold fs_14 white_space">Season :</span><span class="text-danger fs_14">${element.season}</span>
+                                                </div>
+            
+                                                </div>
+                                                </div>
+                                    </div>
+                                    <div class="col-xl-3 mt-xl-0 mt-2 pe-2">
+                                        <div class="outer-div d-xl-block justify-content-between d-flex ">
+                                            <div class="text-end pb-xl-5 first-div">
+                                                <!-- <button class="p-2 btn_session"><img src="{% static 'provider/img/copy_img.png' %}" width="20px" alt=""></button> -->
+                                                <a href="/superadmin/Camp/${element.id}" class="p-2 btn_session"><img src="{% static 'provider/img/pencil.png' %}" width="20px" alt=""></a>
+                                            </div>
+                                            <div class=" text-end mt-xl-4 second-div my-auto">
+                                                <a href="/superadmin/Session/${element.id}"><button class="py-1 px-3 btn_session fs_10px">Session</button></a>
+                                                <a href="/superadmin/CampDetail/${element.id}"><button class="py-1 px-3 btn_details fs_10px">Details</button></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>`
+                }
+            };
+            window.addEventListener('load', getdata());
+        </script>
+        <div class="bg-white pt-1 w-100 justify-content-center d-flex">
+            <p class="mb-0 fs_14 fs_10px">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+        </div>
+        </div>
+        <style>
+            #more {
+                display: none;
+            }
+
+            .white_space {
+                white-space: nowrap;
+            }
+        </style>
+
+        <script>
+            function myFunction() {
+                var dots = document.getElementById("dots");
+                var moreText = document.getElementById("more");
+                var btnText = document.getElementById("myBtn");
+
+                if (dots.style.display === "none") {
+                    dots.style.display = "inline";
+                    btnText.innerHTML = "Read more";
+                    moreText.style.display = "none";
+                } else {
+                    dots.style.display = "none";
+                    btnText.innerHTML = "Read less";
+                    moreText.style.display = "inline";
+                }
+            }
+        </script>
+        <script>
+            $(document).ready(function () {
+                $('.toggle-switch input').on('change', function () {
+                    var $checkbox = $(this);
+                    var $onText = $checkbox.siblings('.on-text');
+                    var $offText = $checkbox.siblings('.off-text');
+                    if ($checkbox.is(':checked')) {
+                        $onText.css('display', 'block');
+                        $offText.css('display', 'none');
+                    } else {
+                        $onText.css('display', 'none');
+                        $offText.css('display', 'block');
+                    }
+                });
+                // set initial state to "Yes"
+                $('#hide').trigger('change');
+            });
+        </script>
+    </section>
+
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="{% static 'provider/js/main.js' %}"></script>
+
+</body>
+
+</html>

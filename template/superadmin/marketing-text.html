@@ -1,0 +1,115 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Text</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/088d3f36f9.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'superadmin/css/style.css' %}">
+</head>
+
+<body class="grey-light">
+    <!-- ===============main-temp================= -->
+    <section class="main-tem">
+        {% include 'superadmin/sidebar.html' %}
+        <!-- -----------------------
+                   main-content
+            ------------------------ -->
+        <div class="right-content p-0 d-flex flex-column">
+          <div>
+            <div class="d-flex py-3 px-2 flex-wrap align-items-center justify-content-between table_header_color">
+                <div class="d-flex align-items-center my-2 px-4">
+                    <i class="fas fa-bars togg-btn fs-4 text-dark position-relative me-2 mt-1"></i>
+                    <a href="#" class="text-decoration-none text-secondary"><i class="bi bi-chevron-left text-secondary fs-5 border border-white p-2 rounded-3 me-2"></i></a>
+                    <h1 class="fs-3 mb-0 px-0 me-2 poor-richard">
+                       Marketing Text
+                    </h1>
+                </div>
+            </div>
+            <!-- ------------ home section -------  -->
+            <section class="p-5">
+                <div class="row">
+                    <h2>Homepage</h2>
+                    <h5 class="mt-3">Section 1</h5>
+                    <div class="border-2 bg-white form-shad rounded-3 ">
+                        <p class="fs-5 pt-3 ps-2 text-muted">In publishing and graphic design, Lorem ipsum is a
+                            placeholder text commonly used </p>
+                    </div>
+                    <h5 class="mt-4">Paragraph</h5>
+                    <div class="border-2 bg-white form-shad rounded-3 ">
+                        <p class="fs-5 pt-3 ps-2 text-muted">In publishing and graphic design, Lorem ipsum is a
+                            placeholder text commonly used to demonstrate the visual form of a document or a typeface
+                            without relying on meaningful content. </p>
+                    </div>
+                    <h5 class="mt-5">Section 2</h5>
+                    <div class="border-2 bg-white form-shad rounded-3 ">
+                        <p class="fs-5 pt-3 ps-2 text-muted">Welcome to Camp Care CONCIERGE</p>
+                    </div>
+                    <h5 class="mt-4">Paragraph</h5>
+                    <div class="border-2 bg-white form-shad rounded-3 ">
+                        <p class="fs-5 pt-3 ps-2 text-muted">Every Fairfax County parent knows how painful it can be to
+                            find the right camps for your school-age kids for Summer, Winter and Spring Break, as well
+                            as Aftercare during the school year. Camp Care Concierge makes that easy by bringing the
+                            options to you in a simple, easy-to-explore format. By Fairfax County Parents, for Fairfax
+                            County Parents.</p>
+                    </div>
+                </div>
+                <!-- Cards -->
+                <h5 class="mt-5">Cards</h5>
+                <div class="row flex-sm-row flex-column align-content-center">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="border-2 bg-white form-shad rounded-3 ">
+                            <p class="fs-5 py-3 ps-3 text-muted">Built By Parents</p>
+                        </div>
+                        <div class="border-2 bg-white form-shad rounded-3 ">
+                            <p class="fs-5 py-3 ps-3 text-muted">We have built the search we have always wished for --
+                                one place to see all the options--the ones we know about and the ones we don't!</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="border-2 bg-white form-shad rounded-3 ">
+                            <p class="fs-5 py-3 ps-3 text-muted">Local Focous</p>
+                        </div>
+                        <div class="border-2 bg-white form-shad rounded-3 ">
+                            <p class="fs-5 py-3 ps-3 text-muted">Because our site is limited to NOVA, we have gone deep
+                                to with the goal of including every available option for camps and after-care.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 justify-content-center">
+                        <div class="border-2 bg-white form-shad rounded-3 ">
+                            <p class="fs-5 py-3 ps-3 text-muted">Simply Yet Complete</p>
+                        </div>
+                        <div class="border-2 bg-white form-shad rounded-3 ">
+                            <p class="fs-5 py-3 ps-3 text-muted">We know searching for care is time-consuming. We make
+                                it easy with a search with advanced filters to help you find exactly what you need.</p>
+                        </div>
+                    </div>
+                    <!-- Button -->
+                    <div class="row">
+                        <div class="col-lg-3 col-md-4">
+                            <button class="rounded-3 px-5 py-2 b_style  border-3 btn_clr text-white">Save</button>
+                        </div>
+                    </div>
+            </section>
+          </div>
+          <div class="bg-white pt-1 w-100 justify-content-center d-flex mt-auto">
+            <p class="mb-0 fs_14">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+        </div>
+        </div>
+    </section>
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="{% static 'superadmin/js/main.js' %}"></script>
+</body>
+
+</html>

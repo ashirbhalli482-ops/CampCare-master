@@ -1,0 +1,6 @@
+**/*.pyc
+.env
+staticfiles/*
+db.sqlite3
+.vscode/*
+media/*

@@ -1,0 +1,763 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create new camps</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script> -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script> -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script> -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/088d3f36f9.js" crossorigin="anonymous"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'provider/css/style.css' %}">
+    <style>
+        .multistep-form {
+       max-width: 600px;
+       margin: 0 auto;
+       padding: 20px;
+       border: 1px solid #ccc;
+       border-radius: 5px;
+     }
+    .submit-button {
+    display: none;
+    }
+     .multistep-tabs li.active {
+       background-color: #818994;
+       border-radius: 7px;
+     }
+     .multistep-tab {
+       display: none;
+     }
+     .multistep-tab.active {
+       display: block;
+     }
+    </style>
+</head>
+
+<body>
+    <section class="main-tem">
+        <!-- -----------------------
+            side-bar
+        ------------------------ -->
+        <div class="sidebar p-0 px-3">
+            <div class="h-100 d-flex flex-column align-items-center pb-4">
+                      <!-- ------------------logo--------------------- -->
+                <div class="logo d-flex justify-content-between align-items-center  px-3 py-2 ">
+                    <div class="pe-3" class="my-logo test">
+                        <img src="{% static 'provider/img/logo.png' %}" alt="" class="w-100">
+                    </div>
+                    <div class="close-icon">
+                        <i class="fas fa-times fs-3 text-light cross-icon"></i>
+                    </div>
+                </div>
+                <div class="d-flex flex-column align-items-center border-bottom border-light py-4 px-4">
+
+                    <div class="position-relative user-change">
+                        <div class="" style="height: 6rem; width: 6rem; border-radius: 6rem;">
+                            <img src="{{request.user.organization.logo.url}}" alt="" class="rounded-circle" id="blah" style="height: 6rem; width: 6rem;">
+                        </div>
+                        <div class="position-absolute" style="right:5px; bottom:10px">
+                            
+                        </div>
+                        <script>
+                            function readURL(input) {
+                                if (input.files && input.files[0]) {
+                                    var reader = new FileReader();
+
+                                    reader.onload = function (e) {
+                                        $('#blah')
+                                            .attr('src', e.target.result);
+                                    };
+
+                                    reader.readAsDataURL(input.files[0]);
+                                }
+                            }
+                        </script>
+                    </div>
+                    <p class="mb-0 mt-2 text-light fs-4">{{request.user.fullname}}</p>
+                </div>
+
+                <div class="side-nav d-flex flex-column align-items-center">
+                    <!-- -----nav-links---- -->
+                    <ul class="list-unstyled">
+                        <li class="mt-4 active">
+                            <a href="/provider/Dashboard/" class="d-flex align-items-center active-link">
+                                <div class="nav-img d-flex">
+                                    <img src="{% static 'provider/img/dashboard.png' %}" alt="nav-icon-1" class="w-100 h-100">
+                                </div>
+                                <span class="nav-text m-0 ms-2 active">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="mt-4">
+                            <a href="/provider/MyCamp/" class="d-flex align-items-center active-link">
+                                <div class="nav-img d-flex">
+                                    <img src="{% static 'provider/img/other.png' %}" alt="nav-icon-2" class="w-100 h-100">
+                                </div>
+                                <span class="nav-text m-0 ms-2 active">My Camps/Care</span>
+                            </a>
+                        </li>
+                        <li class="mt-4">
+                            <a href="/provider/OrganizationDetail/" class="d-flex align-items-center active-link">
+                                <div class="nav-img d-flex">
+                                    <img src="{% static 'provider/img/other.png' %}" alt="nav-icon-2" class="w-100 h-100">
+                                </div>
+                                <span class="nav-text m-0 ms-2 active">My Organization</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-auto w-100">
+                    <a href="/provider/Camp/" class="orng-bg text-decoration-none px-3 py-2 w-100 d-block rounded-3 text-light text-center">Create new Camp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- -----------------------
+                   main-content
+            ------------------------ -->
+        <div class="right-content p-0 main ">
+            <div class="nav_border py-3  ps-md-0 ps-4 d-flex gap-3">
+
+                <div class="d-flex justify-content-center" style="width: 82%;">
+                    <div class="p-2 bg-secondary rounded-3"><i class="bi bi-bank2 px-2 text-white"></i></div>
+                    <h5 class="my-auto ms-2 header_Color fs_15px">Create New Camp/Care</h5>
+                </div>
+            </div>
+            <a href="my_camps.html" type="button" class="d-md-none d-block btn ms-3 mt-3 back_button_style"><i class="bi bi-chevron-left"></i></a>
+            <div class="container-fluid">
+                <div class="mt-4 t-nav">
+                    <ul class="nav nav-pills mb-3 py-3 px-3 rounded-4 gap-3 flex-nowrap multistep-tabs">
+                        <li class="active text-white">
+                           <button class="btn text-white"> Key Information</button>
+                        </li>
+                        <li class="text-white">
+                          <button class="btn text-white">Overview & Location</button>
+                        </li>
+                        <li class="text-white">
+                           <button class="btn text-white"> Details </button>
+                        </li>
+                        <li class="text-white">
+                           <button class="btn text-white"> Images </button>
+                        </li>
+
+
+                        <!-- <li class="nav-item" role="presentation">
+                          <button class="nav-link text-white" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Overview & Location</button>
+                        </li> -->
+                        <!-- <li class="nav-item" role="presentation">
+                          <button class="nav-link text-white" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">Details</button>
+                        </li> -->
+                        <!-- <li class="nav-item" role="presentation">
+                            <button class="nav-link text-white" id="pills-image-tab" data-bs-toggle="pill" data-bs-target="#pills-image" type="button" role="tab" aria-controls="pills-image" aria-selected="false">Images</button>
+                        </li> -->
+                    </ul>
+                    <form id="campform" action="" class="multistep-form__form" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <!-- <div class="tab-content" id="pills-tabContent"> -->
+                            <div class="show multistep-tab active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div>
+                                                <p class="text-dark mt-3">Availability</p>
+                                                <div>
+                                                    <input type="radio" class="me-2" id="html" name="visibility"
+                                                        value="True"><label for="html" class="me-5">Yes</label>
+                                                    <input type="radio" class="me-2" id="html" name="visibility"
+                                                        value="False"><label for="html">No</label>
+                                                    {% if form.visibility.errors %}
+                                                    <span class="text-danger">{{form.visibility.errors}}</span>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                        <div class="row drop-t">
+                                            <div class="col-lg-5 col-sm-6 mb-4">
+                                                <label for="" class="form-label">Camp Title:</label>
+                                                <input type="text" class="form-control select_style py-2" placeholder="Name"
+                                                    name="title">
+                                                    {% if form.title.errors %}
+                                                    <p>{{form.title.errors}}</p>
+                                                    {% endif %}
+                                            </div>
+                                        <div class="col-lg-5 col-sm-6 ">
+
+                                            <label for="" class="form-label">Seasons</label>
+                                            {% if form.season.errors %}
+                                            <span class="text-danger">{{form.season.errors}}</span>
+                                            {% endif %}
+                                            <select class="form-select select_style" name="season" id="">
+                                                {% for i in Season %}
+                                                <option value="{{i.id}}">{{i.name}}</option>
+                                                   {% endfor %}
+                                            </select>
+                                         </div>
+                                        </div>
+                                        <div class="row drop-t">
+                                            <div class="col-lg-5 col-sm-6 ">
+                                                <label for="" class="form-label ">Format</label>
+                                                {% if form.format.errors %}
+                                                <span class="text-danger">{{form.format.errors}}</span>
+                                                {% endif %}
+                                                <select class="form-select select_style" name="format" id="">
+                                                    {% for i in format %}
+                                                    <option value="{{i.id}}">{{i.name}}</option>
+                                                    {% endfor %}
+                                                </select>
+
+                                            </div>
+                                        <!-- <div class="col-lg-5 col-sm-6 ">
+                                            <label for=""  class="form-label">Year</label>
+                                            <div class="dropdown">
+                                                <button
+                                                    class="w-100 rounded-3 py-2 ps-2 dropdown-toggle text-start text-dark select_style"
+                                                    type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown"
+                                                    aria-expanded="false">
+                                                    Choose Year
+                                                </button>
+                                                <ul class="dropdown-menu w-100" aria-labelledby="dropdownMenuButton1">
+                                                    <li><a class="dropdown-item" href="#"><input type="checkbox"
+                                                                id="d_remember" checked
+                                                                class="form-check-input shadow-none me-2">
+                                                            <label for="c_remember">Summer 2023</label></a></li>
+
+                                                </ul>
+                                            </div>
+                                        </div> -->
+                                        <div class="col-lg-5 col-sm-6">
+                                        <div class="row">
+                                            <label for="" class="form-label">Age</label>
+                                                <div class="col-6">
+                                                    <input type="number" placeholder="Age min" class="form-control select_style py-2" name="min_age">
+                                                    {% if form.min_age.errors %}
+                                                    <span class="text-danger">{{form.min_age.errors}}</span>
+                                                    {% endif %}
+                                                </div>
+                                                <div class="col-6">
+                                                    <input type="number" placeholder="Age max" class="form-control select_style py-2" name="max_age">
+                                                    {% if form.max_age.errors %}
+                                                    <span class="text-danger">{{form.max_age.errors}}</span>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-5 col-sm-6 mt-3 drop-t">
+                                                <label for=""  class="form-label">Ativity type</label>
+                                                <select class="form-select select_style" name="activity" id="">
+                                                    {% for i in ativity %}
+                                                    <option value="{{i.id}}">{{i.name}}</option>
+                                                    {% endfor %}
+                                                </select>
+                                                {% if form.activity.errors %}
+                                                <span class="text-danger">{{form.activity.errors}}</span>
+                                                {% endif %}
+                                            </div>
+                                            <div class="col-lg-5 col-sm-6 mt-3">
+                                                <label for="" class="form-label">Area of interest</label>
+                                                <select class="form-select select_style" name="interest" id="">
+                                                    {% for i in interest %}
+                                                    <option value="{{i.id}}">{{i.name}}</option>
+                                                    {% endfor %}
+                                                </select>
+                                                {% if form.interest.errors %}
+                                                <span class="text-danger">{{form.interest.errors}}</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        <div class="row drop-t">
+                                        <div class="col-lg-5 col-sm-6 mt-3">
+                                            <label for=""  class="form-label">Tags</label>
+                                            <div class="dropdown">
+                                                <button
+                                                    class="w-100 rounded-3 py-2 ps-2 dropdown-toggle text-start text-dark select_style"
+                                                    type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown"
+                                                    aria-expanded="false">
+                                                    Tags
+                                                </button>
+                                                <ul class="dropdown-menu w-100" aria-labelledby="dropdownMenuButton1">
+                                                    {% for i in tag %}
+                                                    <li><a class="dropdown-item" href="#"><input type="checkbox"
+                                                                id="c_soccer{{i.id}}"
+                                                                class="form-check-input shadow-none me-2" name="tags" value="{{i.id}}">
+                                                            <label for="c_soccer">{{i.name}}</label></a></li>
+                                                            {% endfor %}
+                                                </ul>
+                                                {% if form.tags.errors %}
+                                                <span class="text-danger">{{form.tags.errors}}</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-5 col-sm-6 ">
+                                            <div class="row mt-3">
+                                                <div class="col-6">
+                                                    <label for="" class="form-label">Start Date</label>
+                                                    <input name="start_date" type="date"class="form-control select_style py-2">
+                                                    {% if form.start_date.errors %}
+                                                    <span class="text-danger">{{form.start_date.errors}}</span>
+                                                    {% endif %}
+                                                </div>
+                                                <div class="col-6">
+                                                    <label for="" class="form-label">End Date</label>
+                                                    <input name="end_date" type="date" class="form-control select_style py-2">
+                                                    {% if form.end_date.errors %}
+                                                    <span class="text-danger">{{form.end_date.errors}}</span>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-5 col-sm-6 mt-sm-3 mb-3">
+                                                <div>
+                                                    <label for="" class="form-label">Cost</label>
+                                                    <input name="cost" type="number"placeholder="Cost" class="form-control select_style py-2">
+                                                    {% if form.cost.errors %}
+                                                    <span class="text-danger">{{form.cost.errors}}</span>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- <button type="submit" class="btn_details px-5 py-2 mt-3">Next</button> -->
+
+                                </div>
+                            </div>
+                            <div class="multistep-tab" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+                                <div class="container-fluid">
+                                    <div class="row  mt-5">
+                                        <label for="" class="ps-4 form-label">Location </label>
+                                        {% if form.location.errors %}
+                                        <span class="text-danger">{{form.location.errors}}</span>
+                                        {% endif %}
+                                        <div class=" col-md-6 col-lg-5 mb-sm-0 mb-3 my-auto">
+                                            <div class="d-flex align-items-center rounded-3 bg-white position-relative">
+                                                <i class="bi bi-geo-alt-fill des-cl my-auto ps-3 my-auto position-absolute"></i>
+                                                <input name="location" id="camplocation" type="search" class="form-control border-0 shadow-none location_input ps-5" placeholder="Location here">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row my-4">
+                                        <div class="col-lg-8 " id="editor-parent">
+                                            <div>
+                                                <label for=""  class="form-label"> Description</label>
+                                                <div id="editor">
+                                                </div>
+                                                <textarea class="d-none" required name="description" id="description"
+                                                    rows="20"></textarea>
+                                                {% if form.description.errors %}
+                                                <span class="text-danger">{{form.description.errors}}</span>
+                                                {% endif %}
+                                                <!-- Include the Quill library -->
+                                                <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+
+                                                <!-- Initialize Quill editor -->
+                                                <script>
+                                                    var quill1 = new Quill('#editor', {
+                                                        theme: 'snow'
+                                                    });
+                                                    $("body").on('DOMSubtreeModified', "#editor-parent", function () {
+                                                        var items = document.getElementById('description').value = quill1.root.innerHTML
+
+                                                    })
+                                                </script>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- <button type="submit" class="btn_details px-5 py-2 mt-4">Next</button> -->
+                                </div>
+                            </div>
+                            <div class="multistep-tab" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab">
+                                <div class="right_sidebar_scroll"
+                                    style="overflow-y: scroll; height: 70vh;">
+                                    <div class="container-fluid">
+                                        <div class="row my-4">
+                                            <div class="col-lg-8 " id="editor-parent1">
+                                                <div>
+                                                    <label for=""> Cancellation Policy:</label>
+                                                    <div id="editor1">
+                                                    </div>
+                                                    <textarea class="d-none" required name="policy" id="description1"
+                                                        rows="20"></textarea>
+                                                {% if form.policy.errors %}
+                                                <span class="text-danger">{{form.policy.errors}}</span>
+                                                {% endif %}
+                                                    <!-- Include the Quill library -->
+
+                                                    <!-- Initialize Quill editor -->
+                                                    <script>
+                                                        var quill2 = new Quill('#editor1', {
+                                                            theme: 'snow'
+                                                        });
+                                                        $("body").on('DOMSubtreeModified', "#editor-parent1", function () {
+                                                            var items = document.getElementById('description1').value = quill2.root.innerHTML
+
+                                                        })
+                                                    </script>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row my-4">
+                                            <div class="col-lg-8 " id="editor-parent2">
+                                                <div>
+                                                    <label for=""> Prerequisites:</label>
+                                                    <div id="editor2">
+                                                    </div>
+                                                    <textarea class="d-none" required name="prerequisites" id="description2"
+                                                        rows="20"></textarea>
+                                                        {% if form.prerequisites.errors %}
+                                                        <span class="text-danger">{{form.prerequisites.errors}}</span>
+                                                        {% endif %}
+                                                    <!-- Include the Quill library -->
+
+                                                    <!-- Initialize Quill editor -->
+                                                    <script>
+                                                        var quill3 = new Quill('#editor2', {
+                                                            theme: 'snow'
+                                                        });
+                                                        $("body").on('DOMSubtreeModified', "#editor-parent2", function () {
+                                                            var items = document.getElementById('description2').value = quill3.root.innerHTML
+
+                                                        })
+                                                    </script>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row my-4">
+                                            <div class="col-lg-8 " id="editor-parent3">
+                                                <div>
+                                                    <label for=""> What to Bring</label>
+                                                    <div id="editor3">
+                                                    </div>
+                                                    <textarea class="d-none" required name="WhatToBring" id="description3"
+                                                        rows="20"></textarea>
+                                                        {% if form.WhatToBring.errors %}
+                                                        <span class="text-danger">{{form.WhatToBring.errors}}</span>
+                                                        {% endif %}
+                                                    <!-- Include the Quill library -->
+
+                                                    <!-- Initialize Quill editor -->
+                                                    <script>
+                                                        var quill4 = new Quill('#editor3', {
+                                                            theme: 'snow'
+                                                        });
+                                                        $("body").on('DOMSubtreeModified', "#editor-parent3", function () {
+                                                            var items = document.getElementById('description3').value = quill4.root.innerHTML
+
+                                                        })
+                                                    </script>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row my-4">
+                                            <div class=" col-lg-8 " id="editor-parent4">
+                                                <div>
+                                                    <label for=""> Itinerary </label>
+                                                    <div id="editor4">
+                                                    </div>
+                                                    <textarea class="d-none" required name="Itinerary" id="description4"
+                                                        rows="20"></textarea>
+                                                        {% if form.Itinerary.errors %}
+                                                        <span class="text-danger">{{form.Itinerary.errors}}</span>
+                                                        {% endif %}
+                                                    <!-- Include the Quill library -->
+
+                                                    <!-- Initialize Quill editor -->
+                                                    <script>
+                                                        var quill5 = new Quill('#editor4', {
+                                                            theme: 'snow'
+                                                        });
+                                                        $("body").on('DOMSubtreeModified', "#editor-parent4", function () {
+                                                            var items = document.getElementById('description4').value = quill5.root.innerHTML
+
+                                                        })
+                                                    </script>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-3 col-6 fs_12px mb-2">
+                                                <div>
+                                                    <p class="mb-0">Swim Break</p>
+                                                    <div class="d-flex gap-4">
+                                                        <div>
+                                                            <input type="radio" id="SwimBreak" name="SwimBreak" value="True">
+                                                            <label for="SwimBreak">Yes</label>
+                                                            {% if form.SwimBreak.errors %}
+                                                            <span class="text-danger">{{form.SwimBreak.errors}}</span>
+                                                            {% endif %}
+                                                        </div>
+                                                        <div>
+                                                            <input type="radio" id="SwimBreak" name="SwimBreak" value="False">
+                                                            <label for="SwimBreak">No</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 col-6 fs_12px mb-2">
+                                                <div>
+                                                    <p class="mb-0">Late Pickup</p>
+                                                    <div class="d-flex gap-4">
+                                                        <div>
+                                                            <input type="radio" id="LatePickup" name="LatePickup" value="True">
+                                                            <label for="LatePickup">Yes</label>
+                                                            {% if form.LatePickup.errors %}
+                                                            <span class="text-danger">{{form.LatePickup.errors}}</span>
+                                                            {% endif %}
+                                                        </div>
+                                                        <div>
+                                                            <input type="radio" id="LatePickup" name="LatePickup" value="False">
+                                                            <label for="LatePickup">No</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 col-6 fs_12px mb-2">
+                                                <div>
+                                                    <p class="mb-0">Lunch Provided by Camp</p>
+                                                    <div class="d-flex gap-4">
+                                                        <div>
+                                                            <input type="radio" id="LunchProvided" name="LunchProvided" value="True">
+                                                            <label for="LunchProvided">Yes</label>
+                                                            {% if form.LunchProvided.errors %}
+                                                        <span class="text-danger">{{form.LunchProvided.errors}}</span>
+                                                        {% endif %}
+                                                        </div>
+                                                        <div>
+                                                            <input type="radio" id="LunchProvided" name="LunchProvided" value="False">
+                                                            <label for="LunchProvided">No</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="text" name="status" id="campstatus" class="d-none">
+                            <div class="multistep-tab" id="pills-image" role="tabpanel" aria-labelledby="pills-image-tab">
+                                <div class="container-fluid">
+                                        <p class=" text-center text-sm-start mb-0 mt-4">Upload images</p>
+                                        <div class="row multiple-img justify-content-center justify-content-sm-start rounded-3 py-3 d-flex flex-wrap my-2">
+                                            <div
+                                                class="gallery w-auto d-flex flex-wrap align-items-center justify-content-center">
+                                                <div class="plus-img">
+                                                    <input type="file" multiple id="gallery-photo-add" name="image"
+                                                        style="display: none;" accept="image/*">
+
+                                                    <label for="gallery-photo-add"
+                                                        class="d-flex align-items-center justify-content-center text-black fs-1 fw-bold m-2 rounded-3"><i
+                                                            class="bi bi-plus"></i></label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="text-sm-start text text-center">
+                                            <!-- <button class="btn_details py-2 px-3 fs_15px mb-sm-0 mb-2 ">Finish and Submit for Approval</button> -->
+                                            <button type="button" class=" py-2 px-3 fs_15px" data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                                style=" border: 1px solid #eb7e70; border-radius: 5px; color: #eb7e70;">Save
+                                                My Prograss</button>
+                                                <button type="button" onclick="handlesubmit('SUB')" class="btn_details submit-button py-2 px-3 fs_15px mb-sm-0 mb-2 mt-2  mx-sm-0 mx-auto ">Finish and Submit for Approval</button>
+                                        </div>
+                                </div>
+                            </div>
+                            <div class=" multistep-buttons px-2 mb-4">
+                                <button  class="btn_details next-button px-5 py-2">Next</button>
+                            </div>
+                            <script>
+                                function handlesubmit(val) {
+                                    let formdata = document.getElementById("campform")
+                                    document.getElementById("campstatus").value = val
+                                    formdata.submit()
+                                    }
+                            </script>
+                    </form>
+                </div>
+            </div>
+            <!-- <div class="bg-white pt-1 w-100 justify-content-center d-flex mt-3" style="position: relative; bottom: 0;">
+                <p class="mb-0 fs_14 fs_10px text-center">All Rights Reserved. Developed and maintained by fabtechsol.</p>
+            </div> -->
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg_modal_header">
+                        <h5 class="modal-title" id="exampleModalLabel"><i class="bi bi-bell-fill"></i> Reminder</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center my-5 px-5">
+                        <h5 class="fw-bold mb-2">Reminder</h5>
+                        <p>Don't forget to come back and submit your camp for approval</p>
+                    </div>
+                    <div class=" text-center pb-5">
+                        <button type="button" class="px-5 py-2 bg_btn rounded-pill"
+                            data-bs-dismiss="modal" onclick="handlesubmit('SAV')">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            .icon_border{
+                border: 2px solid #EA7233;
+                background-color: #F6D0AC;
+                border-radius: 50%;
+                height: 18px;
+                width: 18px;
+                position: absolute;
+                top: 0px;
+                right: 20px;
+                }
+                .dash_Posetion{
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    color: black;
+                }
+        </style>
+    </section>
+    <!-- add and remove image js -->
+    <script type="text/javascript">
+        $(function() {
+        var imagesPreview = function(input, placeToInsertImagePreview) {
+            if (input.files) {
+            var filesAmount = input.files.length;
+            console.log(event.target);
+            for (i = 0; i < filesAmount; i++) {
+                var reader = new FileReader();
+                reader.onload = function(event) {
+                var image = $($.parseHTML('<img class="rounded-3 m-2" style = "border:2px solid #F9DFD9;">')).attr('src', event.target.result);
+                var removeBtn = $($.parseHTML('<div class="icon_border"><i class="bi bi-dash dash_Posetion"></i></div>')).click(function() {
+                    image.remove();
+                    $(this).remove();
+                });
+                $($.parseHTML('<div class="position-relative"></div>')).append(image, removeBtn).prependTo(placeToInsertImagePreview);
+                }
+                reader.readAsDataURL(input.files[i]);
+            }
+            }
+        };
+        $('#gallery-photo-add').on('change', function() {
+            imagesPreview(this, 'div.gallery');
+        });
+        });
+    </script>
+    <!-- add and remove image js end -->
+    <script>
+        const form = document.querySelector('.multistep-form__form');
+const tabs = document.querySelectorAll('.multistep-tabs li');
+const nextButton = document.querySelector('.next-button');
+const submitButton = document.querySelector('.submit-button');
+
+let currentTab = 0;
+
+function showTab(index) {
+  const tabContent = form.querySelectorAll('.multistep-tab');
+  tabContent[currentTab].classList.remove('active');
+  tabs[currentTab].classList.remove('active');
+  currentTab = index;
+  tabContent[currentTab].classList.add('active');
+  tabs[currentTab].classList.add('active');
+
+  if (currentTab === tabContent.length - 1) {
+    submitButton.style.display = 'block';
+    nextButton.style.display = 'none';
+  } else {
+    submitButton.style.display = 'none';
+    nextButton.style.display = 'block';
+  }
+}
+
+function nextTab() {
+  if (currentTab < tabs.length - 1) {
+    showTab(currentTab + 1);
+  }
+}
+
+for (let i = 0; i < tabs.length; i++) {
+  tabs[i].addEventListener('click', function() {
+    showTab(i);
+  });
+}
+
+nextButton.addEventListener('click', function(event) {
+  event.preventDefault();
+  nextTab();
+});
+
+submitButton.addEventListener('click', function(event) {
+  event.preventDefault();
+  // Handle form submission
+});
+
+    </script>
+    <!-- <script>
+        const form = document.querySelector('.multistep-form__form');
+        const tabs = document.querySelectorAll('.multistep-tabs li');
+        const nextButton = document.querySelector('.next-button');
+        const submitButton = document.querySelector('.submit-button');
+
+        let currentTab = 0;
+
+        showTab(currentTab);
+
+        function showTab(index) {
+          const tabContent = form.querySelectorAll('.multistep-tab');
+          tabContent[currentTab].classList.remove('active');
+          tabs[currentTab].classList.remove('active');
+          currentTab = index;
+          tabContent[currentTab].classList.add('active');
+          tabs[currentTab].classList.add('active');
+        }
+
+        function nextTab() {
+          if (currentTab < tabs.length - 1) {
+            showTab(currentTab + 1);
+          }
+        }
+
+        for (let i = 0; i < tabs.length; i++) {
+          tabs[i].addEventListener('click', function() {
+            showTab(i);
+          });
+        }
+
+        nextButton.addEventListener('click', function(event) {
+          event.preventDefault();
+          nextTab();
+        });
+
+        submitButton.addEventListener('click', function(event) {
+          event.preventDefault();
+          // Handle form submission
+        });
+        // last next tab remove function
+        function nextTab() {
+  if (currentTab < tabs.length - 1) {
+    showTab(currentTab + 1);
+    if (currentTab === tabs.length - 1) {
+      nextButton.style.display = 'none';
+      submitButton.style.display = 'block';
+    }
+  }
+}
+    </script> -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+    <script src="./statics/js/main.js"></script>
+
+</body>
+
+</html>
